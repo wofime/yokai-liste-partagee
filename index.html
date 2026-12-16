@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yo-kai : liste partagée</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f7; color: #222; }
+  header { background: #2b6cb0; color: #fff; padding: 12px 16px; position: sticky; top: 0; }
+  header h1 { margin: 0; font-size: 18px; }
+  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ddd; }
+  .bar input[type=search] { flex: 1; min-width: 160px; padding: 6px 8px; font-size: 15px; }
+  .bar select { padding: 6px; font-size: 15px; }
+  .count { font-size: 14px; color: #555; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: 1px solid #eee; background: #fff; }
+  li label { flex: 1; font-size: 16px; cursor: pointer; }
+  li .who { font-size: 12px; color: #888; }
+  li.fait label { text-decoration: line-through; color: #888; }
+  h2 { font-size: 14px; color: #2b6cb0; margin: 16px 16px 4px; text-transform: uppercase; }
+  .note { font-size: 12px; color: #888; padding: 8px 16px; }
+</style>
+</head>
+<body>
+<header><h1>Yo-kai : liste partagée</h1></header>
+
+<div class="bar">
+  <input type="search" id="recherche" placeholder="Rechercher un nom…">
+  <select id="filtre">
+    <option value="tous">Tous</option>
+    <option value="fait">Déjà trouvés</option>
+    <option value="reste">Pas encore</option>
+  </select>
+  <span class="count" id="compte"></span>
+</div>
+
+<div id="liste"></div>
+<p class="note" id="statut"></p>
+
+<script>
+// ---- Configuration ----
+// Adresse de l'endpoint partagé (à renseigner quand elle est prête).
+// Tant qu'elle est vide, les coches sont enregistrées seulement dans ce navigateur.
+const ENDPOINT = "";
+// Ton prénom, pour que l'autre sache qui a coché (ex. "Moi" ou "Ami").
+const MON_NOM = "Moi";
+
+const LISTE_FR = [
+"Adolfo Jeton","Agonigiri","Alfoncéo","Alga Sensei","Algacarena","Ambronzio","Amédélègue","Âmiral","Amoiz","Angélik","Angémélik","Anghihihille","Anguigne","Antonnerre","Apélicain","Appak","Appakotille","Arachnia","Arachnus","Avallée","B3-NK1","Bababou","Babalance","Babarouf","Baku","Bakuku","Bananar","Bandinyan","Barakabo","Barbebluff","Barbefrousse","Barrakéda","Bastata","Belzel","Benêto","Benkei","Bibliotengu","Biblisotengu","Bicorniot","Bison Antonic","Blablabou","Blablara","Bleuzieu","Blingos","Blizzaria","Blizzie","Bogos","Bombofeu","Bon-huiii","Bonneto","Boucanyan","Bouh","Boulapic","Bouldacier","Brumella","Brumette","Brumiette","Buchinyan","Bushidos","Bushidouble","Cabotin","Calquille","Camaïeul","Canastelle","Capitaine Tonnerre","Caricatcheur","Carnanova","Carpitaine","Castelius I","Castelius II","Castelius III","Castelius Max","Castillusio III","Cenribête","Cenridion","Cerbébert","Chaipô","Chaipôvrai","Chamériste","Charivari","Chatouage","Chauv'coucou","Chauvekipeut","Chihuaglagla","Chimpanyan","Chionyan","Chip-Chope","Chiperpiou","Cho-cho","Chomino","Choubidou","Chymère","Chyper","Cigaclopin","Cigaillard","Cigalopin","Cigazouille","Claquille","Clonéroptère","Coach Antonic","Cocpille","Coléroptère","Comte Zapzap","Contracto","Contrarioni","Copito","Corniaque","Corniot","Couchtar","Crampaud","Crapop","Crème Chantiwhisp","Crocho","Croquin","Cupistol","Cycloptique","Cyrustre","Damona","Darabajoie","Darknyan","Darumastar","Déballerine","Dédé","Dédestin","Délujien","Démophage","Dente","Diamanyan","Didgeai","Domniscian","Domniscian 2.0","DON-CHAN","Donjouant","Dr Jobard","Draconfus","Dracounet","Dracouniet","Dracunyan","Dragô","Duplikappa","Duplistol","Dynamo","Écchinose","Écorniot","Ed Mémoire","Égare-dare","Égaroni","Émeranyan","Émettor","Émousstik","Emperose","Employé","Employé vétéran","Ensandre","Épinyan","Escroquin","Espi","Espire","Étassivilia","Éterna","Etna Magma","Étrangénieur","Extrabuki","Faisanyan","Fallacyeux","Fanfanfaron","Fatalutin","Fauhuahua","Faulion","Faux Kappa","Felipaix","Feulion","Fielippine","Filomène","Firmain","Flambert","Flamente","Flamenteur","Flopito","Fosmoné","Fou Kappa","Fouétar","Fovide","Frérosse","Froahuahua","Fryzeur","Fumella","Gagalurin","Gagastong","Gale de bain","Gambeth","Gargaros","Gastong","Geeko","Geigneau","Gloups","Gorgouille","Goruma","Grainpère","Granpapéti","Granpapetit","Granpart","Grattoptère","Grégrigry","Griffes Dorées","Grolos","Grommella","Grondingue","Hagacurée","Hallutin","Hâtila","Hauber","Heaumer","Hémorhino","Hennimi","Herbert","Hiblusion","Hibourling","Hibrouille","Hillusion","Hovernyan","Humainequin","Humidon","Hydreux","Hyprapillon","Imitdémon","Inamygal","Infiniris","Inisquale","Injustin","Insomnelle","Insomnulle","Irréal","Ivanupieds","Jacquasseur","Jalouseriz","Jérémya","Jetnyan","Jibakoma","Jibanyan","Jibanyan B","Jibanyan S","Jiganyan","Jipanyan","Jojojoyeux","Joutrancia","Jouvencia","Kappacalc","Kappacap","Kappadissi","Kappaloha","Kapunki","Kintaronyan","Kiwinyan","KJ","Komajiro","Komajiro S","Komak","Komansa","Komaous","Komaouste","Komasan","Komasan B","Komasan S","Komashura","Komistigri","Kongel","Krakatouaaah","Kyrycorne","Kyryn","Kyubi","Lacanne","Lady Maggie","Lady Perpétua","Lama Laya","Lamlam'mou","Laure","Loubarbant","Loubarbare","Lulugubre","Lulutin","Luminoct","M. Felipaix","Mabouhl","Maginyan","Maître Nyada","Maître Oden","Majordogue","Malcibiade","Malmidal","Maltesse","Maranyan","Marcognito","Marge","Margoth","Maribass","Mariotte","Marmonneur en série","Marra","Maskonyan","Matchou","Maudicko","Maudieuse","Maximain","McKraken","Meditathon","Méganyan","Mélobê","Melonyan","Mémétal","Mémogre","Mentaureaulog","Méphito","Méroubadour","Méroubalour","Métaréaulog","Métaureaulog","Millyeux","Misterbide","Misterre","Mlle Coucou","Mlle Courroux","Mlle Pacoucoul","Mme Papilla","Mochimacho","MoiYihin","Moko","Momonyan","Monœil","Mont merci","Morféa","Morvobec","Mouhss","Murhaine","Mythovni","Nanpart","Narinos","Nébulor","Nénunoko","Nihilistik","Nihilo","Nimpégase","Nimposteur","Ninjamévu","Noctambill","Noko","Nomoné","Non-non","Nonjuan","Noproblemo","Noripop","Nuiroir","Obskyurbi","Octorgombre","Octorgone","Odyssényan","Ogralos","Omai Tourbillonant","Ombraptor","Omnitonton","Onigirix","Onisoi","Or Tourbillonnant","Oranyan","Ornella","Oronyan","Orox","Orqanos","Ovide","Pachycoul","Pachypipi","Padelou","Padrézo","Pagno","Pâle de bain","Pâle-Émile","Pandanoko","Panja-san","Papa Ress","Papilla","Papilmitation","Papiltation","Papiltension","Paradoxa","Parantonn","Paraquedal","Parasolal","Pardomino","Pariasolal","Passpa","Pastènyan","Patachou","Patrouilles","Pattes Rouges","Pégaz","Pépésbrouf","Perrux","Persévéfant","Petit panja","Petite boîte","Pfffuji","Pierranha","Piflou","Pikor","Pioubidou","Pitou","Pleurapluie","Poil-Émile","Poilux","Popcorne","Porcinator","Potache","Potaumorose","Potofeu","Poulpater","Poulpatouch","Poulux","Pr Létripe","Précyeux","Puissanfon","Racaïd","Ragioni","Ralbouc","Raltesse","Rancornet","Rapiaf","Rascasstou","Ratatam","Ratétam","Ressak","Rhinolimit","Robocap","Robocorniot","Robodracou","Robokoma","Robonoko","Robonyan","Robonyan 28","Robonyan 3000","Robonyan F","Robopapéti","Roi Shogun","Ronéan","Ronimpec","Rouminet","Roupilion","Rubinyan","Rugis","Sabri","Sabrille","Sabriquet","Sabroclair","Sabruine","Sailornyan","Sale de bain","Salsalga","Samoumouraï","Samoussrai","Samuren","Saphinyan","Satandre","Saumhonni","Savantard","Scarasol","Scarmouche","Scarnage","Scatcheur","Scintinoko","Scolérique","Scoltine","Seigneur Enma","Sergent Rampant","Shogunyan","Similistik","Sinisrénée","Sire Dragon","Sire Nyancelot","Sireine-mère","Sirénée","Siréniée","Sirènité","Siro","Slurpent","Sniperche","Snobéa","Sornella","Sosiyama","Soupotori","Souris","Soursilure","Squarlett","Squelèbelle","Starlett","Styx VI","Suimoche","Suinthan","Sumochi","Sumodon","Supernoël","Suprarachnus","Sushiyama","Suspicioni","Taprice","Tapur","Tata Aura","Tata Câlin","Tata la Terreur","Tauracle","Télémir","Tendino","Tengu","Tengubre","Tengugus","Tengurou","Thénuki","Timidémon","Timours","Tontonerre","Tontonerroné","Topanyan","Tortico","Toumou","Tourbœillon","Tourneboul","Toutouhic","Toutouïe","Traviolette","Trempetta","Trépigno","Triptic-tac","Triptyk","Trodésolé","Tromplœil","Ultramax K","Ultramax N","Umilie","Urnaconda","Usapyon","Usapyon B","Valetino","Vampéric","Vampiloc","Vénaldo","Vénaldos","Verrascible","Vexturgeon","Vibrilion","Vigninyan","Violette","Vipairflay","Vipérâle","Vipèrasec","Vipètesec","Vitapillon","Vito","Volatriste","Volibrius","Volteface","Wakapoeira","Wakopira","Whisper","Whispocrates","Woko","Wokoko","Yo-kai alias","Yo-kai blanc","Yo-kai Classique","Yokœil","Yvantouse","Zerberker","Zéroberker","Zikafon"
+];
+
+const LISTE_JP = [
+"Abura-sumashi","Agyou","Aitatataimuzu","Aki-okami","AkiraMEN","Amateraia","Āmāterasu","An'nojō","Anahorimoguzō","Android Yamada","Ankoku-shin Enma","Ashura","Ashura Girufā","Āsuu-Wōkā","Āsuu-Wōkā Noa","Bakēra","Basukoda Gama","Benzaiten","Bīchi-hime","Bōsō Enma","Bōsō Fudō Myōō","Bōsō Maten Soranaki","Bōsō Rinne","Burakku Daiyanyan","Burakku Kyatto","Burokken Kurokku","Burujowa Jī","Burūmūn","Bushinyan Ryū Hō","Chimatsurī","Chirakashikerai","Chokobonyan","Chokorīna","Chōsensha","Dai Totoku Nurarihyon","Daiō Kakugyō Tsukuyomi","Daiō Keima Shutendōji","Daiō Kyōsha Shuka","Daiō-Gun Ōtsunonokami","Daio-Hohei Onigumo","Daiyōki Hogehoēru","Dandorī","Dasokkusu","Debami","Dīpu Shadou Enshanto","Dōbyōshi","Dogshakko Ro Shoku","Dogushakkō","Dokutā Kagemura","Doya Osa","Doyagari Jibanyan","Doyagari Komasan","Doyagari-zoku","Edison","Emu Tī Baunsā","Endō Mamoru","Enma","Enma Meiō Maka","Enma Nekoō Matatabi","Enma Raō Tekkaku","Enma Ryūō Mizuchi","Enryū","Entsumeshū Shurakoma","Eru doragōn","Eruzemekia","Fantomu","Fuankan","Fudō Myōō","Fudō Myōō Bōi","Fujimi Kuīn","Fukurō","Fūryū","Futekusaru","Fuyunyan Esu","Fuyunyan Santa","Fuyunyan Sō Sō","Gachin-kozō","Garakutarian","Garandu","Gekikara Bōi","Gentō","Gettenki Tsukuyomi","Gogogo Torejā Doragon","Goku Bushinyan","Goku Fubuki-hime","Goku Namahage","Goku Tsuchinoko","Goromi","Gōwin","Hakushuu","Hanashikami","Happī-san","Harī","Hijōguchi","Himajin","Hinoshin","Horemakūru","Hyakkihiko","Iēi","Indi Jōzu","Inumaro Shibashi","Itareri-tsukuseri","Ittan-momen","Jankukoshino","Jaō Fuhyō Amaterasu","Jaō Hisha Kūten","Jaō Kaira","Jaō Kakugyō Dōketsu","Jaō Kyōsha Onigama","Jī Babān Kōgetsuei","Jibanyan Ryū Bi","Jibanyansanta","Jibazonbinyan","Jikoken'ō","Jiku-shin Enma","Jirōshinkun Yōsen","Jorōgumo","Kakusan","Kakusei Enma","Kamaitachi","Kamikakushi","Kanekui hime","Kangaerū","Kappā","Kappa-chan","Karikari Bēkon","Katenshi","Kenbumajin Byakko","Kenbumajin Suzaku","Kengō Benimaru","Kibandōru","Kimetemaō","Kirēne","Kitarō","Kizunameko Ben Shi","Kogasho Kojin","Koma Kāchan","Koma Santa","Komajirō Son Ken","Komami","Komami Santa","Komasan Son Saku","Kon-tan","Koronbusu","Kotarō","Kōtei Jibanyan Ryūbi","Kotenpan","Kurekurepatora","Kurisutaru Bushinyan","Kuro Oni Ryo Fu","Kuroi Jibanyan","Kuroi Komasan","Kurokku Redi","Kūten","Kyaputen Dōdo","Kyatorīnu","Kyūbi Jun Iku","Last Bushinyan Ryuu Hou","Majin Banbarayā","Majinkāmen","Mame Inugami","Manmamiira","Marunagetto","Mazera","Mebinanyan","Medama-Oyaji","Meka Kyūbi","Metsuryūtai Jibanyan","Mezu","Mikettio","Mīrābōru","Misutā Sukoppu Gōrudo","Misuto Shadō","Monomanekingu","Moogurinyan","Morigami Rekkusu","Muchaburikko","Mugen Jubaku Fubuki-hime","Nāgarāja","Namazonbihage","Nammonite","Nandaryū Ouma","Nandaryūō","Nandenan","Narushisu Nisei","Neko-nisei","Neko-nisei Gōrudo","Nekokiyo Shibasho","Nurari Shishō","Nurarihyon","Nyāminētā","Ōbāgā","Obinanyan","Ogami taoshi","Omoutsubo","Onemu-no-sei Chou Sen","Onihime Natsume","Onio Rasen","Orochi Shū","Otakaramodoki","Otonaburu","Ottamagētā","Ouma Ryu Yami Enma","Ozuma","Pakkā","Pandora","Pincoin","Piyopiyoko","Punifuyu","Punijiro","Punikoma","Raisegāru","Rasuto Girakoma","Reinbōn","Riakushon Daiō","Robonyan Chō Un","Robonyan Efu-gata Chō Un","Ryūjin Kakusei Ryūta","Sakura Orochi","Sandēpapa","Sanī Retasu-san","Satoba Ryūta","Seidenki","Seirei Banbarayā","Seiryū","Senpoku-kanpoku","Shien","Shikkokumaru","Shikokushū Dandorī","Shirakirisuzume","Shiryū","Shishi Enma","Shōrinijī","Shousei Dark Master Sou Sou","Shuka","Shutendōji","Shutendōji Kai","Soranaki","Sōreisenja Kaira","Soruka","Sū-san","Suikanyan Chō Un","Sukaishariman","Sukaisunēkā","Sunao Kan Yō","Supatto","Super Tenchō","Sushijiba","Sutēkingu","Taiyō-shin Enma","Takorami","Tamago no Kimi","Tanto","Taraimawashi","Tensei Mao Koï","Terranōgu","Tokugawa Maizō","Tomunyan","Tonchin-kan","Tora Senshi Komasan Magosaku","Torejā Jibanyan","Torejā Jibanyan Gōrudo","Torejā koma-san Gōrudo","Torejā Komasan","Torejā USApyon","Tsubaki-hime","Tsubuyaki","Tsuyu Kyūbi","USApyon Chūtatsu","Wairudo-Bōi","Wandānyan Chō Un","Warunorin","Wisupā Kōmei","Yamabuki-hime","Yamatan Shikotei","Yamato Bokeru","Yami Enma","Yasha Enma","Yatsuzaki","Zon Bī Choppā","Zon Bī Choppā Gōrudo"
+];
+
+// ---- État ----
+// Forme : { "Nom de l'entrée": { fait: true, par: "Moi" } }
+let etat = {};
+const cle = "yokai-liste-etat";
+
+function charger() {
+  try { etat = JSON.parse(localStorage.getItem(cle) || "{}"); } catch (e) { etat = {}; }
+}
+function sauver() {
+  localStorage.setItem(cle, JSON.stringify(etat));
+}
+
+async function chargerDistant() {
+  if (!ENDPOINT) return;
+  try {
+    const r = await fetch(ENDPOINT);
+    if (r.ok) { etat = await r.json(); sauver(); }
+    setStatut("Synchronisé");
+  } catch (e) { setStatut("Hors ligne : affichage local uniquement"); }
+}
+async function envoyerDistant() {
+  if (!ENDPOINT) return;
+  try {
+    await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(etat) });
+    setStatut("Synchronisé");
+  } catch (e) { setStatut("Non envoyé : hors ligne"); }
+}
+function setStatut(t) { document.getElementById("statut").textContent = t; }
+
+// ---- Affichage ----
+function dessiner() {
+  const q = document.getElementById("recherche").value.trim().toLowerCase();
+  const f = document.getElementById("filtre").value;
+  const conteneur = document.getElementById("liste");
+  conteneur.innerHTML = "";
+  let total = 0, faits = 0;
+
+  [["Noms français", LISTE_FR], ["Noms japonais (pas sortis en France)", LISTE_JP]].forEach(([titre, items]) => {
+    const h = document.createElement("h2");
+    h.textContent = titre;
+    conteneur.appendChild(h);
+    const ul = document.createElement("ul");
+    items.forEach((nom) => {
+      total++;
+      const info = etat[nom] || {};
+      if (info.fait) faits++;
+      if (q && !nom.toLowerCase().includes(q)) return;
+      if (f === "fait" && !info.fait) return;
+      if (f === "reste" && info.fait) return;
+
+      const li = document.createElement("li");
+      if (info.fait) li.className = "fait";
+      const id = "c" + total;
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.id = id;
+      cb.checked = !!info.fait;
+      cb.addEventListener("change", () => {
+        if (cb.checked) etat[nom] = { fait: true, par: MON_NOM };
+        else delete etat[nom];
+        sauver();
+        envoyerDistant();
+        dessiner();
+      });
+      const label = document.createElement("label");
+      label.htmlFor = id;
+      label.textContent = nom;
+      const who = document.createElement("span");
+      who.className = "who";
+      who.textContent = info.fait ? "coché par " + info.par : "";
+      li.append(cb, label, who);
+      ul.appendChild(li);
+    });
+    conteneur.appendChild(ul);
+  });
+  document.getElementById("compte").textContent = faits + " / " + total + " trouvés";
+}
+
+document.getElementById("recherche").addEventListener("input", dessiner);
+document.getElementById("filtre").addEventListener("change", dessiner);
+
+charger();
+dessiner();
+chargerDistant().then(dessiner);
+setStatut(ENDPOINT ? "" : "Mode local : renseigne ENDPOINT pour partager avec ton ami");
+</script>
+</body>
+</html>
