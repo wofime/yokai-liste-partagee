@@ -31,23 +31,18 @@
     <option value="fait">Déjà trouvés</option>
     <option value="reste">Pas encore</option>
   </select>
+  <input type="text" id="prenom" placeholder="Ton prénom" maxlength="20" size="12">
   <span class="count" id="compte"></span>
+  <span class="count" id="statut"></span>
 </div>
 
 <div id="liste"></div>
-<p class="note" id="statut"></p>
 
 <script>
 // ---- Configuration ----
 // Adresse de l'endpoint partagé (à renseigner quand elle est prête).
 // Tant qu'elle est vide, les coches sont enregistrées seulement dans ce navigateur.
 const ENDPOINT = "https://api.npoint.io/01598aa423f25b247d5b";
-// Ton prénom : demandé une seule fois au premier lancement, puis gardé dans le navigateur.
-let MON_NOM = localStorage.getItem("yokai-liste-nom") || "";
-if (!MON_NOM) {
-  MON_NOM = (prompt("Ton prénom (pour savoir qui a coché) :") || "").trim() || "Anonyme";
-  localStorage.setItem("yokai-liste-nom", MON_NOM);
-}
 
 const LISTE_FR = [
 "Adolfo Jeton","Agonigiri","Alfoncéo","Alga Sensei","Algacarena","Ambronzio","Amédélègue","Âmiral","Amoiz","Angélik","Angémélik","Anghihihille","Anguigne","Antonnerre","Apélicain","Appak","Appakotille","Arachnia","Arachnus","Avallée","B3-NK1","Bababou","Babalance","Babarouf","Baku","Bakuku","Bananar","Bandinyan","Barakabo","Barbebluff","Barbefrousse","Barrakéda","Bastata","Belzel","Benêto","Benkei","Bibliotengu","Biblisotengu","Bicorniot","Bison Antonic","Blablabou","Blablara","Bleuzieu","Blingos","Blizzaria","Blizzie","Bogos","Bombofeu","Bon-huiii","Bonneto","Boucanyan","Bouh","Boulapic","Bouldacier","Brumella","Brumette","Brumiette","Buchinyan","Bushidos","Bushidouble","Cabotin","Calquille","Camaïeul","Canastelle","Capitaine Tonnerre","Caricatcheur","Carnanova","Carpitaine","Castelius I","Castelius II","Castelius III","Castelius Max","Castillusio III","Cenribête","Cenridion","Cerbébert","Chaipô","Chaipôvrai","Chamériste","Charivari","Chatouage","Chauv'coucou","Chauvekipeut","Chihuaglagla","Chimpanyan","Chionyan","Chip-Chope","Chiperpiou","Cho-cho","Chomino","Choubidou","Chymère","Chyper","Cigaclopin","Cigaillard","Cigalopin","Cigazouille","Claquille","Clonéroptère","Coach Antonic","Cocpille","Coléroptère","Comte Zapzap","Contracto","Contrarioni","Copito","Corniaque","Corniot","Couchtar","Crampaud","Crapop","Crème Chantiwhisp","Crocho","Croquin","Cupistol","Cycloptique","Cyrustre","Damona","Darabajoie","Darknyan","Darumastar","Déballerine","Dédé","Dédestin","Délujien","Démophage","Dente","Diamanyan","Didgeai","Domniscian","Domniscian 2.0","DON-CHAN","Donjouant","Dr Jobard","Draconfus","Dracounet","Dracouniet","Dracunyan","Dragô","Duplikappa","Duplistol","Dynamo","Écchinose","Écorniot","Ed Mémoire","Égare-dare","Égaroni","Émeranyan","Émettor","Émousstik","Emperose","Employé","Employé vétéran","Ensandre","Épinyan","Escroquin","Espi","Espire","Étassivilia","Éterna","Etna Magma","Étrangénieur","Extrabuki","Faisanyan","Fallacyeux","Fanfanfaron","Fatalutin","Fauhuahua","Faulion","Faux Kappa","Felipaix","Feulion","Fielippine","Filomène","Firmain","Flambert","Flamente","Flamenteur","Flopito","Fosmoné","Fou Kappa","Fouétar","Fovide","Frérosse","Froahuahua","Fryzeur","Fumella","Gagalurin","Gagastong","Gale de bain","Gambeth","Gargaros","Gastong","Geeko","Geigneau","Gloups","Gorgouille","Goruma","Grainpère","Granpapéti","Granpapetit","Granpart","Grattoptère","Grégrigry","Griffes Dorées","Grolos","Grommella","Grondingue","Hagacurée","Hallutin","Hâtila","Hauber","Heaumer","Hémorhino","Hennimi","Herbert","Hiblusion","Hibourling","Hibrouille","Hillusion","Hovernyan","Humainequin","Humidon","Hydreux","Hyprapillon","Imitdémon","Inamygal","Infiniris","Inisquale","Injustin","Insomnelle","Insomnulle","Irréal","Ivanupieds","Jacquasseur","Jalouseriz","Jérémya","Jetnyan","Jibakoma","Jibanyan","Jibanyan B","Jibanyan S","Jiganyan","Jipanyan","Jojojoyeux","Joutrancia","Jouvencia","Kappacalc","Kappacap","Kappadissi","Kappaloha","Kapunki","Kintaronyan","Kiwinyan","KJ","Komajiro","Komajiro S","Komak","Komansa","Komaous","Komaouste","Komasan","Komasan B","Komasan S","Komashura","Komistigri","Kongel","Krakatouaaah","Kyrycorne","Kyryn","Kyubi","Lacanne","Lady Maggie","Lady Perpétua","Lama Laya","Lamlam'mou","Laure","Loubarbant","Loubarbare","Lulugubre","Lulutin","Luminoct","M. Felipaix","Mabouhl","Maginyan","Maître Nyada","Maître Oden","Majordogue","Malcibiade","Malmidal","Maltesse","Maranyan","Marcognito","Marge","Margoth","Maribass","Mariotte","Marmonneur en série","Marra","Maskonyan","Matchou","Maudicko","Maudieuse","Maximain","McKraken","Meditathon","Méganyan","Mélobê","Melonyan","Mémétal","Mémogre","Mentaureaulog","Méphito","Méroubadour","Méroubalour","Métaréaulog","Métaureaulog","Millyeux","Misterbide","Misterre","Mlle Coucou","Mlle Courroux","Mlle Pacoucoul","Mme Papilla","Mochimacho","MoiYihin","Moko","Momonyan","Monœil","Mont merci","Morféa","Morvobec","Mouhss","Murhaine","Mythovni","Nanpart","Narinos","Nébulor","Nénunoko","Nihilistik","Nihilo","Nimpégase","Nimposteur","Ninjamévu","Noctambill","Noko","Nomoné","Non-non","Nonjuan","Noproblemo","Noripop","Nuiroir","Obskyurbi","Octorgombre","Octorgone","Odyssényan","Ogralos","Omai Tourbillonant","Ombraptor","Omnitonton","Onigirix","Onisoi","Or Tourbillonnant","Oranyan","Ornella","Oronyan","Orox","Orqanos","Ovide","Pachycoul","Pachypipi","Padelou","Padrézo","Pagno","Pâle de bain","Pâle-Émile","Pandanoko","Panja-san","Papa Ress","Papilla","Papilmitation","Papiltation","Papiltension","Paradoxa","Parantonn","Paraquedal","Parasolal","Pardomino","Pariasolal","Passpa","Pastènyan","Patachou","Patrouilles","Pattes Rouges","Pégaz","Pépésbrouf","Perrux","Persévéfant","Petit panja","Petite boîte","Pfffuji","Pierranha","Piflou","Pikor","Pioubidou","Pitou","Pleurapluie","Poil-Émile","Poilux","Popcorne","Porcinator","Potache","Potaumorose","Potofeu","Poulpater","Poulpatouch","Poulux","Pr Létripe","Précyeux","Puissanfon","Racaïd","Ragioni","Ralbouc","Raltesse","Rancornet","Rapiaf","Rascasstou","Ratatam","Ratétam","Ressak","Rhinolimit","Robocap","Robocorniot","Robodracou","Robokoma","Robonoko","Robonyan","Robonyan 28","Robonyan 3000","Robonyan F","Robopapéti","Roi Shogun","Ronéan","Ronimpec","Rouminet","Roupilion","Rubinyan","Rugis","Sabri","Sabrille","Sabriquet","Sabroclair","Sabruine","Sailornyan","Sale de bain","Salsalga","Samoumouraï","Samoussrai","Samuren","Saphinyan","Satandre","Saumhonni","Savantard","Scarasol","Scarmouche","Scarnage","Scatcheur","Scintinoko","Scolérique","Scoltine","Seigneur Enma","Sergent Rampant","Shogunyan","Similistik","Sinisrénée","Sire Dragon","Sire Nyancelot","Sireine-mère","Sirénée","Siréniée","Sirènité","Siro","Slurpent","Sniperche","Snobéa","Sornella","Sosiyama","Soupotori","Souris","Soursilure","Squarlett","Squelèbelle","Starlett","Styx VI","Suimoche","Suinthan","Sumochi","Sumodon","Supernoël","Suprarachnus","Sushiyama","Suspicioni","Taprice","Tapur","Tata Aura","Tata Câlin","Tata la Terreur","Tauracle","Télémir","Tendino","Tengu","Tengubre","Tengugus","Tengurou","Thénuki","Timidémon","Timours","Tontonerre","Tontonerroné","Topanyan","Tortico","Toumou","Tourbœillon","Tourneboul","Toutouhic","Toutouïe","Traviolette","Trempetta","Trépigno","Triptic-tac","Triptyk","Trodésolé","Tromplœil","Ultramax K","Ultramax N","Umilie","Urnaconda","Usapyon","Usapyon B","Valetino","Vampéric","Vampiloc","Vénaldo","Vénaldos","Verrascible","Vexturgeon","Vibrilion","Vigninyan","Violette","Vipairflay","Vipérâle","Vipèrasec","Vipètesec","Vitapillon","Vito","Volatriste","Volibrius","Volteface","Wakapoeira","Wakopira","Whisper","Whispocrates","Woko","Wokoko","Yo-kai alias","Yo-kai blanc","Yo-kai Classique","Yokœil","Yvantouse","Zerberker","Zéroberker","Zikafon"
@@ -58,33 +53,65 @@ const LISTE_JP = [
 ];
 
 // ---- État ----
-// Forme : { "Nom de l'entrée": { fait: true, par: "Moi" } }
-let etat = {};
+// Forme : { "Nom de l'entrée": { fait: true, par: "Léa" } }
 const cle = "yokai-liste-etat";
+const cleAttente = "yokai-liste-attente";
 
-function charger() {
-  try { etat = JSON.parse(localStorage.getItem(cle) || "{}"); } catch (e) { etat = {}; }
+function lire(k) {
+  try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : null; }
+  catch (e) { return null; }
 }
+
+let etat = lire(cle) || {};
+// Changements pas encore acceptés par le serveur (null = décoché).
+let attente = lire(cleAttente);
+if (!attente) {
+  attente = {};
+  for (const nom in etat) if (etat[nom] && etat[nom].fait) attente[nom] = etat[nom];
+}
+
 function sauver() {
   localStorage.setItem(cle, JSON.stringify(etat));
+  localStorage.setItem(cleAttente, JSON.stringify(attente));
 }
-
-async function chargerDistant() {
-  if (!ENDPOINT) return;
-  try {
-    const r = await fetch(ENDPOINT);
-    if (r.ok) { etat = await r.json(); sauver(); }
-    setStatut("Synchronisé");
-  } catch (e) { setStatut("Hors ligne : affichage local uniquement"); }
-}
-async function envoyerDistant() {
-  if (!ENDPOINT) return;
-  try {
-    await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(etat) });
-    setStatut("Synchronisé");
-  } catch (e) { setStatut("Non envoyé : hors ligne"); }
+function appliquer(base) {
+  const r = Object.assign({}, base);
+  for (const nom in attente) {
+    if (attente[nom]) r[nom] = attente[nom];
+    else delete r[nom];
+  }
+  return r;
 }
 function setStatut(t) { document.getElementById("statut").textContent = t; }
+
+// Relit l'état partagé, y ajoute nos changements, puis envoie. Une seule synchro à la fois.
+let file = Promise.resolve();
+function synchroniser() {
+  file = file.then(async () => {
+    if (!ENDPOINT) return;
+    try {
+      // "?t=" évite de recevoir une copie en cache (jusqu'à 1 h sur npoint).
+      const lecture = await fetch(ENDPOINT + "?t=" + Date.now(), { cache: "no-store" });
+      if (!lecture.ok) throw new Error("lecture " + lecture.status);
+      const distant = await lecture.json();
+      const envoi = Object.assign({}, attente);
+      if (Object.keys(envoi).length) {
+        const ecriture = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(appliquer(distant)) });
+        if (!ecriture.ok) throw new Error("écriture " + ecriture.status);
+      }
+      const avant = JSON.stringify(etat);
+      const nouveau = appliquer(distant);
+      for (const nom in envoi) if (attente[nom] === envoi[nom]) delete attente[nom];
+      etat = nouveau;
+      sauver();
+      if (JSON.stringify(etat) !== avant) dessiner();
+      setStatut("✅ Synchronisé");
+    } catch (e) {
+      setStatut("⚠️ Pas synchronisé (" + e.message + ")");
+    }
+  });
+  return file;
+}
 
 // ---- Affichage ----
 function dessiner() {
@@ -115,11 +142,11 @@ function dessiner() {
       cb.id = id;
       cb.checked = !!info.fait;
       cb.addEventListener("change", () => {
-        if (cb.checked) etat[nom] = { fait: true, par: MON_NOM };
-        else delete etat[nom];
+        attente[nom] = cb.checked ? { fait: true, par: champ.value.trim() || "Anonyme" } : null;
+        etat = appliquer(etat);
         sauver();
-        envoyerDistant();
         dessiner();
+        synchroniser();
       });
       const label = document.createElement("label");
       label.htmlFor = id;
@@ -135,13 +162,17 @@ function dessiner() {
   document.getElementById("compte").textContent = faits + " / " + total + " trouvés";
 }
 
+const champ = document.getElementById("prenom");
+champ.value = localStorage.getItem("yokai-liste-nom") || "";
+champ.addEventListener("input", () => localStorage.setItem("yokai-liste-nom", champ.value.trim()));
+
 document.getElementById("recherche").addEventListener("input", dessiner);
 document.getElementById("filtre").addEventListener("change", dessiner);
 
-charger();
 dessiner();
-chargerDistant().then(dessiner);
-setStatut(ENDPOINT ? "" : "Mode local : renseigne ENDPOINT pour partager avec ton ami");
+synchroniser();
+setInterval(() => { if (!document.hidden) synchroniser(); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) synchroniser(); });
 </script>
 </body>
 </html>
