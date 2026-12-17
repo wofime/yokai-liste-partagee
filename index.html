@@ -188,8 +188,8 @@
   </section>
   <section>
     <h2>Partage</h2>
+    <p>Tout se fait tout seul : à chaque coche, toutes les 15 secondes et quand tu reviens sur la page.</p>
     <p class="retour" id="partageEtat"></p>
-    <button type="button" class="bouton second" id="synchro">Synchroniser maintenant</button>
     <button type="button" class="bouton second" id="copierLien">Copier le lien pour ton pote</button>
   </section>
   <section>
@@ -770,7 +770,8 @@ el("testerCle").addEventListener("click", async () => {
     el("cleEtat").textContent = "Impossible de joindre Groq. Vérifie ta connexion.";
   }
 });
-el("synchro").addEventListener("click", synchroniser);
+// Dès que la connexion revient, on renvoie ce qui attendait.
+addEventListener("online", synchroniser);
 el("copierLien").addEventListener("click", async () => {
   const lien = location.origin + location.pathname;
   try { await navigator.clipboard.writeText(lien); el("partageEtat").textContent = "Lien copié."; }
