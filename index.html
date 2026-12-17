@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Yo-kai : liste partagée</title>
 <meta name="theme-color" content="#f3f4ef">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -58,32 +58,41 @@
   @keyframes frappe { from { opacity: 0; transform: scale(1.35) rotate(var(--r, 0deg)); } }
   .eclat { position: fixed; z-index: 4; pointer-events: none; width: 6px; height: 6px; border-radius: 50%; background: var(--vermillon); animation: eclat .45s var(--sortie) forwards; }
   @keyframes eclat { to { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .lien, .actions button, .proche button, .retirer, #finir { font: 700 .9375rem var(--texte); color: var(--encre); background: transparent; border: 1px solid var(--case); border-radius: 3px; min-height: 40px; padding: 0 12px; cursor: pointer; }
+  .proche button, .retirer, #finir { font: 700 .9375rem var(--texte); color: var(--encre); background: transparent; border: 1px solid var(--case); border-radius: 3px; min-height: 40px; padding: 0 12px; cursor: pointer; }
   #categorie { flex: 1 1 100%; width: 100%; }
   [hidden] { display: none !important; }
   .rangement { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-weight: 700; overflow-wrap: anywhere; }
   #finir { flex: none; white-space: nowrap; }
-  dialog ol button { white-space: nowrap; }
   .sceau.range { border: 2px solid var(--encre); background: var(--encre); color: #fff; }
   .retirer { min-height: 32px; margin-bottom: 8px; font-size: .8125rem; }
-  dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
-  dialog button.second { color: var(--encre); background: transparent; border: 1px solid var(--case); }
-  dialog ol { margin: 10px 0; padding-left: 0; list-style: none; }
-  dialog ol li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; }
-  dialog ol b { flex: 1 1 100%; overflow-wrap: anywhere; }
-  dialog ol button { width: auto; flex: 1; height: 40px; margin: 0; }
-  dialog .retour { margin: 12px 0 0; color: var(--encre); overflow-wrap: anywhere; }
   .proche { margin: 16px 0 0; color: var(--gris); }
   .vide { margin: 48px 0; text-align: center; color: var(--gris); text-wrap: balance; }
-  dialog { width: min(360px, calc(100% - 32px)); padding: 26px 22px; background: var(--papier); color: var(--encre); border: 3px double var(--encre); border-radius: 3px; }
+  dialog { width: min(360px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 26px 22px; background: var(--papier); color: var(--encre); border: 3px double var(--encre); border-radius: 3px; }
   dialog::backdrop { background: rgba(22,23,26,.6); }
   dialog h2 { margin: 0 0 8px; }
   dialog p { margin: 0 0 16px; color: var(--gris); }
-  dialog label { display: block; font-weight: 700; margin-bottom: 4px; }
-  dialog input[type=text], dialog input[type=password] { width: 100%; }
-  dialog button { width: 100%; height: 46px; margin-top: 12px; font: 700 1rem var(--texte); color: #fff; background: var(--vermillon); border: 0; border-radius: 3px; cursor: pointer; }
-  dialog button:active { transform: scale(.97); }
+  .vue label.champ, dialog label { display: block; font-weight: 700; margin-bottom: 4px; }
+  .vue input[type=text], .vue input[type=password], dialog input[type=text] { width: 100%; }
+  .bouton, dialog button, .vue form button, #doublons button { display: block; width: 100%; min-height: 46px; margin-top: 12px; padding: 0 12px; font: 700 1rem var(--texte); color: #fff; background: var(--vermillon); border: 1px solid var(--vermillon); border-radius: 3px; cursor: pointer; }
+  .vue button.second, #doublons button.second { color: var(--encre); background: transparent; border-color: var(--case); }
+  .bouton:active, dialog button:active, .vue form button:active { transform: scale(.97); }
+  .forme { max-width: 520px; padding-bottom: 24px; }
+  .forme > h1 { padding-top: 18px; }
+  .forme section { margin-top: 26px; padding-top: 20px; border-top: 3px double var(--encre); }
+  .forme h2 { margin: 0 0 8px; }
+  .forme p { margin: 6px 0 12px; color: var(--gris); }
+  .forme .retour { color: var(--encre); overflow-wrap: anywhere; }
+  .forme ol { margin: 12px 0 0; padding: 0; list-style: none; }
+  .forme ol li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 0; }
+  .forme ol b { flex: 1 1 100%; overflow-wrap: anywhere; }
+  .forme ol button { flex: 1; min-height: 42px; font: 700 .9375rem var(--texte); background: transparent; border: 1px solid var(--case); border-radius: 3px; color: var(--encre); cursor: pointer; white-space: nowrap; }
+  .coche { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; }
+  .coche input { width: 24px; height: 24px; accent-color: var(--vermillon); }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .menu { position: fixed; z-index: 3; inset: auto 0 0 0; display: flex; justify-content: center; background: var(--papier); border-top: 1px solid var(--encre); padding-bottom: env(safe-area-inset-bottom); }
+  .menu a { flex: 1; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 63px; color: var(--gris); text-decoration: none; font-size: .8125rem; font-weight: 700; border-top: 3px solid transparent; -webkit-tap-highlight-color: transparent; }
+  .menu a[aria-current] { color: var(--vermillon); border-top-color: var(--vermillon); }
+  .menu svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
   @media (max-width: 359px) { .commandes { gap: 6px; } #filtre { width: 7rem; } #lettre { width: 4.1rem; } input[type=search], select { padding: 0 6px; } }
   @media (min-width: 720px) {
     .bloc { display: grid; grid-template-columns: 56px 1fr; align-items: start; }
@@ -94,14 +103,10 @@
 </style>
 </head>
 <body>
+<div class="vue" id="vue-liste">
 <header class="page">
-  <h1>Carnet de <button type="button" id="salut" title="Changer de prénom">toi</button></h1>
+  <h1>Carnet de <button type="button" id="salut" title="Ouvrir les réglages">toi</button></h1>
   <p id="mot"></p>
-  <div class="actions">
-    <button type="button" id="ouvrirAjout">Ajouter un Yo-kai</button>
-    <button type="button" id="ouvrirCat">Catégories</button>
-    <button type="button" id="ouvrirCle">Clé IA</button>
-  </div>
 </header>
 
 <div class="outils"><div class="page">
@@ -133,41 +138,71 @@
 
 <main id="liste" class="page"></main>
 
-<dialog id="ajout" aria-labelledby="ajoutTitre">
-  <h2 id="ajoutTitre">Ajouter un Yo-kai</h2>
-  <p>On vérifie d'abord qu'il n'est pas déjà dans le carnet.</p>
-  <form id="formAjout">
-    <label for="nouveau">Son nom</label>
-    <input type="text" id="nouveau" maxlength="40" required autocomplete="off">
-    <button id="verifier">Vérifier et ajouter</button>
-  </form>
-  <div id="doublons" aria-live="polite"></div>
-  <button type="button" class="second fermer">Fermer</button>
-</dialog>
+</div>
 
-<dialog id="cats" aria-labelledby="catsTitre">
-  <h2 id="catsTitre">Catégories</h2>
-  <form id="formCat">
-    <label for="nomCat">Nouvelle catégorie</label>
-    <input type="text" id="nomCat" maxlength="30" required autocomplete="off">
-    <button>Créer</button>
-  </form>
-  <ol id="listeCats"></ol>
-  <button type="button" class="second fermer">Fermer</button>
-</dialog>
+<main class="vue page forme" id="vue-ajouter" hidden>
+  <h1>Ajouter</h1>
+  <section>
+    <h2>Un Yo-kai</h2>
+    <p>On vérifie d'abord qu'il n'est pas déjà dans le carnet.</p>
+    <form id="formAjout">
+      <label class="champ" for="nouveau">Son nom</label>
+      <input type="text" id="nouveau" maxlength="40" required autocomplete="off">
+      <button id="verifier">Vérifier et ajouter</button>
+    </form>
+    <div id="doublons" aria-live="polite"></div>
+  </section>
+  <section>
+    <h2>Une catégorie</h2>
+    <form id="formCat">
+      <label class="champ" for="nomCat">Son nom</label>
+      <input type="text" id="nomCat" maxlength="30" required autocomplete="off">
+      <button>Créer la catégorie</button>
+    </form>
+    <ol id="listeCats"></ol>
+  </section>
+</main>
 
-<dialog id="cleIA" aria-labelledby="cleTitre">
-  <h2 id="cleTitre">Clé IA (Groq)</h2>
-  <p>Elle reste sur cet appareil et n'est envoyée qu'à Groq. Elle n'est jamais partagée avec ton pote.</p>
-  <form id="formCle">
-    <label for="cleChamp">Ta clé</label>
-    <input type="password" id="cleChamp" autocomplete="off">
-    <button>Enregistrer</button>
-  </form>
-  <p class="retour" id="cleEtat" role="status"></p>
-  <button type="button" class="second" id="oublier">Retirer la clé de cet appareil</button>
-  <button type="button" class="second fermer">Fermer</button>
-</dialog>
+<main class="vue page forme" id="vue-reglages" hidden>
+  <h1>Réglages</h1>
+  <section>
+    <h2>Ton prénom</h2>
+    <form id="formPrenom">
+      <label class="champ" for="monPrenom">Il apparaît sur tes tampons</label>
+      <input type="text" id="monPrenom" maxlength="20" required autocomplete="given-name">
+      <button>Changer le prénom</button>
+    </form>
+    <p class="retour" id="prenomEtat" role="status"></p>
+  </section>
+  <section>
+    <h2>Clé IA (Groq)</h2>
+    <p>Elle reste sur cet appareil et n'est envoyée qu'à Groq. Ton pote ne la voit pas.</p>
+    <form id="formCle">
+      <label class="champ" for="cleChamp">Ta clé</label>
+      <input type="password" id="cleChamp" autocomplete="off">
+      <button>Enregistrer la clé</button>
+    </form>
+    <p class="retour" id="cleEtat" role="status"></p>
+    <button type="button" class="bouton second" id="testerCle">Tester la clé</button>
+    <button type="button" class="bouton second" id="oublier">Retirer la clé</button>
+  </section>
+  <section>
+    <h2>Partage</h2>
+    <p class="retour" id="partageEtat"></p>
+    <button type="button" class="bouton second" id="synchro">Synchroniser maintenant</button>
+    <button type="button" class="bouton second" id="copierLien">Copier le lien pour ton pote</button>
+  </section>
+  <section>
+    <h2>Affichage</h2>
+    <label class="coche"><input type="checkbox" id="eclats"> Éclats d'encre quand je tamponne</label>
+  </section>
+</main>
+
+<nav class="menu" aria-label="Menu principal">
+  <a href="#liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Liste</a>
+  <a href="#ajouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</a>
+  <a href="#reglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Réglages</a>
+</nav>
 
 <script>
 // ---- Configuration ----
@@ -279,6 +314,7 @@ function quand(t) {
 
 // Éclats d'encre au moment du coup de tampon.
 function fete(x, y) {
+  if (localStorage.getItem("yokai-eclats") === "non") return;
   for (let i = 0; i < 8; i++) {
     const p = creer("span", "eclat");
     const angle = (i / 8) * 2 * Math.PI, d = 30 + Math.random() * 14;
@@ -558,6 +594,7 @@ function dessiner() {
   document.getElementById("mot").textContent = encouragement(faits, total);
   document.getElementById("barre").style.transform = "scaleX(" + faits / total + ")";
   document.getElementById("salut").textContent = monNom || "toi";
+  dessinerCats();
 }
 
 const champ = document.getElementById("prenom");
@@ -575,7 +612,7 @@ document.getElementById("formNom").addEventListener("submit", (ev) => {
   accueil.close();
   dessiner();
 });
-document.getElementById("salut").addEventListener("click", demanderNom);
+document.getElementById("salut").addEventListener("click", () => { location.hash = "reglages"; });
 
 document.getElementById("recherche").addEventListener("input", dessiner);
 document.getElementById("filtre").addEventListener("change", dessiner);
@@ -587,14 +624,6 @@ document.getElementById("lettre").addEventListener("change", (ev) => {
 
 // ---- Ajouter, ranger, clé ----
 const el = (id) => document.getElementById(id);
-document.querySelectorAll(".fermer").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
-
-el("ouvrirAjout").addEventListener("click", () => {
-  el("nouveau").value = "";
-  el("doublons").innerHTML = "";
-  el("ajout").showModal();
-});
-
 // Noms du carnet qui ressemblent à celui qu'on veut ajouter.
 function semblables(nom) {
   const net = simplifier(nom), son = sonner(nom);
@@ -649,7 +678,7 @@ el("formAjout").addEventListener("submit", async (ev) => {
   const non = creer("button", "second", "C'est le même, ne pas ajouter");
   oui.type = non.type = "button";
   oui.addEventListener("click", () => ajouter(nom));
-  non.addEventListener("click", () => el("ajout").close());
+  non.addEventListener("click", () => { zone.innerHTML = ""; el("nouveau").value = ""; });
   zone.append(oui, non);
 });
 
@@ -666,7 +695,7 @@ function dessinerCats() {
     ranger.addEventListener("click", () => {
       rangement = c;
       el("filtre").value = "tous";
-      el("cats").close();
+      location.hash = "liste";
       dessiner();
     });
     suppr.addEventListener("click", () => {
@@ -679,7 +708,6 @@ function dessinerCats() {
     ol.appendChild(li);
   });
 }
-el("ouvrirCat").addEventListener("click", () => { aSupprimer = ""; dessinerCats(); el("cats").showModal(); });
 el("formCat").addEventListener("submit", (ev) => {
   ev.preventDefault();
   const nom = el("nomCat").value.trim().replaceAll(SEP, "");
@@ -692,7 +720,6 @@ el("finir").addEventListener("click", () => { rangement = ""; dessiner(); });
 el("categorie").addEventListener("change", dessiner);
 
 const etatCle = () => { el("cleEtat").textContent = cleGroq() ? "Une clé est enregistrée sur cet appareil." : "Aucune clé sur cet appareil."; };
-el("ouvrirCle").addEventListener("click", () => { el("cleChamp").value = ""; etatCle(); el("cleIA").showModal(); });
 el("formCle").addEventListener("submit", (ev) => {
   ev.preventDefault();
   const v = el("cleChamp").value.trim();
@@ -703,10 +730,61 @@ el("formCle").addEventListener("submit", (ev) => {
 });
 el("oublier").addEventListener("click", () => { localStorage.removeItem("yokai-groq-cle"); etatCle(); dessiner(); });
 
+// ---- Onglets ----
+let defilementListe = 0, vueActive = "liste";
+function afficherVue() {
+  const v = ["ajouter", "reglages"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "liste";
+  if (vueActive === "liste" && v !== "liste") defilementListe = scrollY;
+  vueActive = v;
+  ["liste", "ajouter", "reglages"].forEach((n) => { el("vue-" + n).hidden = n !== v; });
+  document.querySelectorAll(".menu a").forEach((a) => {
+    if (a.hash === "#" + v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  aSupprimer = "";
+  dessinerCats();
+  etatCle();
+  el("monPrenom").value = monNom;
+  el("prenomEtat").textContent = "";
+  scrollTo(0, v === "liste" ? defilementListe : 0);
+}
+addEventListener("hashchange", afficherVue);
+history.scrollRestoration = "manual";
+
+// ---- Réglages ----
+el("formPrenom").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const n = el("monPrenom").value.trim();
+  if (!n) return;
+  monNom = n;
+  localStorage.setItem("yokai-liste-nom", n);
+  dessiner();
+  el("prenomEtat").textContent = "Prénom enregistré. Les anciens tampons gardent l'ancien.";
+});
+el("testerCle").addEventListener("click", async () => {
+  if (!cleGroq()) { el("cleEtat").textContent = "Enregistre d'abord une clé."; return; }
+  el("cleEtat").textContent = "Test en cours…";
+  try {
+    const r = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + cleGroq() } });
+    el("cleEtat").textContent = r.ok ? "La clé fonctionne." : r.status === 401 ? "Groq refuse cette clé." : "Groq répond : erreur " + r.status + ".";
+  } catch (e) {
+    el("cleEtat").textContent = "Impossible de joindre Groq. Vérifie ta connexion.";
+  }
+});
+el("synchro").addEventListener("click", synchroniser);
+el("copierLien").addEventListener("click", async () => {
+  const lien = location.origin + location.pathname;
+  try { await navigator.clipboard.writeText(lien); el("partageEtat").textContent = "Lien copié."; }
+  catch (e) { el("partageEtat").textContent = "Copie ce lien : " + lien; }
+});
+new MutationObserver(() => { el("partageEtat").textContent = el("statut").textContent; }).observe(el("statut"), { childList: true });
+el("eclats").checked = localStorage.getItem("yokai-eclats") !== "non";
+el("eclats").addEventListener("change", (ev) => localStorage.setItem("yokai-eclats", ev.target.checked ? "oui" : "non"));
+
 const barreOutils = document.querySelector(".outils");
-new ResizeObserver(() => document.documentElement.style.setProperty("--haut", barreOutils.offsetHeight + "px")).observe(barreOutils);
+new ResizeObserver(() => { if (barreOutils.offsetHeight) document.documentElement.style.setProperty("--haut", barreOutils.offsetHeight + "px"); }).observe(barreOutils);
 
 dessiner();
+afficherVue();
 if (!monNom) demanderNom();
 synchroniser();
 setInterval(() => { if (!document.hidden) synchroniser(); }, 15000);
