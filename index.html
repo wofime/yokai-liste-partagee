@@ -4,55 +4,77 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yo-kai : liste partagée</title>
-<meta name="theme-color" content="#1b1033">
+<meta name="theme-color" content="#fff3e2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
 <style>
-  :root { --fond:#120a24; --carte:#211540; --bord:#38265f; --texte:#f4efff; --doux:#a898cc; --accent:#ff4d8d; --or:#ffc93c; }
+  :root { --fond:#fff3e2; --carte:#fffdf8; --bord:#f0dcc0; --texte:#4a3426; --doux:#9b7f68; --accent:#f4663f; --vert:#3fae7a; }
   * { box-sizing: border-box; }
-  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #2b1855, var(--fond) 60%) fixed var(--fond); color: var(--texte); }
-  .haut { position: sticky; top: 0; z-index: 2; background: rgba(27,16,51,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); }
-  .dedans { max-width: 960px; margin: 0 auto; padding: 12px 14px; }
-  .titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-  h1 { margin: 0; font-size: 21px; font-weight: 800; }
-  h1 span { color: var(--or); }
-  #compte { font-weight: 700; font-size: 14px; white-space: nowrap; }
-  .jauge { height: 8px; margin: 9px 0 11px; border-radius: 99px; background: var(--bord); overflow: hidden; }
-  #barre { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--or)); transition: width .3s; }
-  .outils { display: flex; gap: 8px; flex-wrap: wrap; }
-  input[type=search], input[type=text], select { font: inherit; font-size: 16px; color: var(--texte); background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 9px 12px; min-width: 0; }
-  input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  #recherche { flex: 1 1 100%; }
-  #prenom, #filtre { flex: 1; width: 0; }
-  #statut { display: block; margin-top: 7px; font-size: 12px; color: var(--doux); min-height: 15px; }
-  #liste { max-width: 960px; margin: 0 auto; padding: 0 14px 40px; }
-  h2 { font-size: 13px; color: var(--or); margin: 22px 2px 10px; text-transform: uppercase; letter-spacing: .08em; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-  li { display: flex; align-items: center; gap: 11px; padding: 0 12px; background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; transition: border-color .15s, transform .1s; }
-  li:hover { border-color: var(--accent); }
-  li:active { transform: scale(.98); }
-  li input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--doux); border-radius: 8px; cursor: pointer; display: grid; place-content: center; }
-  li input:checked { background: var(--accent); border-color: var(--accent); }
-  li input:checked::after { content: "✓"; color: #fff; font-weight: 900; font-size: 16px; }
-  li label { flex: 1; min-width: 0; padding: 13px 0; cursor: pointer; overflow-wrap: anywhere; }
-  li.fait label { color: var(--doux); text-decoration: line-through; }
-  .who { flex: none; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; color: #120a24; }
-  .who:empty { display: none; }
+  body { font-family: Nunito, ui-rounded, "Segoe UI", sans-serif; font-weight: 500; margin: 0; background: var(--fond); color: var(--texte); }
+  .haut { position: sticky; top: 0; z-index: 2; background: var(--fond); border-bottom: 2px dashed var(--bord); }
+  .dedans { max-width: 960px; margin: 0 auto; padding: 12px 16px 10px; }
+  h1 { margin: 0; font-size: 23px; font-weight: 900; line-height: 1.2; }
+  #salut { font: inherit; font-weight: 900; color: var(--accent); background: none; border: 0; border-bottom: 3px dotted var(--accent); padding: 0; cursor: pointer; }
+  #mot { margin: 3px 0 0; color: var(--doux); font-size: 14px; }
+  .jauge { height: 12px; margin: 10px 0 8px; border-radius: 99px; background: #f6e3c8; overflow: hidden; }
+  #barre { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ffc24b, var(--accent)); transition: width .5s; }
+  #equipe { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .joueur { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; background: var(--carte); border: 2px solid var(--bord); border-radius: 99px; }
+  .rond { flex: none; display: grid; place-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 900; color: #3b2517; }
+  .outils { display: flex; gap: 8px; }
+  input, select, .gros { font: inherit; font-size: 16px; color: var(--texte); background: var(--carte); border: 2px solid var(--bord); border-radius: 99px; padding: 9px 14px; min-width: 0; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #recherche { flex: 1; }
+  #statut { display: block; margin-top: 6px; font-size: 12px; color: var(--doux); min-height: 16px; }
+  #liste { max-width: 960px; margin: 0 auto; padding: 0 16px 50px; }
+  h2 { font-size: 18px; font-weight: 900; margin: 24px 2px 2px; }
+  .sous { margin: 0 2px 12px; font-size: 13px; color: var(--doux); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 9px; }
+  li { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--carte); border: 2px solid var(--bord); border-radius: 18px; box-shadow: 0 3px 0 var(--bord); }
+  li:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bord); }
+  li.fait { background: #eefaf0; border-color: #bfe5cc; box-shadow: 0 3px 0 #bfe5cc; }
+  li input { appearance: none; flex: none; width: 28px; height: 28px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer; display: grid; place-content: center; }
+  li input:checked { background: var(--vert); border-color: var(--vert); }
+  li input:checked::after { content: "✓"; color: #fff; font-weight: 900; }
+  li label { flex: 1; min-width: 0; padding: 14px 0; font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
+  li small { display: block; font-weight: 500; font-size: 12px; color: var(--doux); }
+  .vide { text-align: center; color: var(--doux); padding: 40px 10px; }
+  #accueil { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: rgba(74,52,38,.55); }
+  #accueil[hidden] { display: none; }
+  #accueil form { width: 100%; max-width: 340px; background: var(--carte); border-radius: 26px; padding: 26px 22px; text-align: center; }
+  #accueil .emoji { font-size: 48px; }
+  #accueil input { width: 100%; text-align: center; margin: 6px 0 12px; }
+  .gros { width: 100%; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 900; cursor: pointer; }
+  .fete { position: fixed; z-index: 4; pointer-events: none; font-size: 22px; animation: fete .8s ease-out forwards; }
+  @keyframes fete { to { transform: translate(var(--x), var(--y)) rotate(180deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fete { display: none; } #barre { transition: none; } }
 </style>
 </head>
 <body>
 <div class="haut"><div class="dedans">
-  <div class="titre"><h1>👻 Chasse aux <span>Yo-kai</span></h1><span id="compte"></span></div>
+  <h1>Coucou <button type="button" id="salut" title="Changer de prénom">toi</button> 👋</h1>
+  <p id="mot"></p>
   <div class="jauge"><div id="barre"></div></div>
+  <div id="equipe"></div>
   <div class="outils">
-    <input type="search" id="recherche" placeholder="🔍 Rechercher un nom…">
-    <input type="text" id="prenom" placeholder="Ton prénom" maxlength="20">
-    <select id="filtre">
+    <input type="search" id="recherche" placeholder="Tu cherches qui ?">
+    <select id="filtre" aria-label="Filtrer">
       <option value="tous">Tous</option>
-      <option value="fait">Déjà trouvés</option>
-      <option value="reste">Pas encore</option>
+      <option value="fait">Trouvés 🎉</option>
+      <option value="reste">À trouver 🔎</option>
     </select>
   </div>
   <span id="statut"></span>
 </div></div>
+
+<div id="accueil" hidden>
+  <form id="formNom">
+    <div class="emoji">👻</div>
+    <h2>Salut, chasseur de Yo-kai !</h2>
+    <p class="sous">Comment tu t'appelles ? Comme ça, ton pote saura que c'est toi.</p>
+    <input type="text" id="prenom" placeholder="Ton prénom" maxlength="20" required aria-label="Ton prénom">
+    <button class="gros">C'est parti !</button>
+  </form>
+</div>
 
 <div id="liste"></div>
 
@@ -124,9 +146,9 @@ function synchroniser() {
       etat = nouveau;
       sauver();
       if (JSON.stringify(etat) !== avant) dessiner();
-      setStatut("✅ Synchronisé");
+      setStatut("✨ Tout est à jour entre vous deux");
     } catch (e) {
-      setStatut("⚠️ Pas synchronisé (" + e.message + ")");
+      setStatut("😕 Pas de connexion au partage, je réessaie bientôt (" + e.message + ")");
     }
   });
   return file;
@@ -137,7 +159,42 @@ function synchroniser() {
 function couleur(nom) {
   let h = 0;
   for (const c of nom.toLowerCase()) h = (h * 31 + c.codePointAt(0)) % 360;
-  return "hsl(" + h + " 85% 70%)";
+  return "hsl(" + h + " 80% 76%)";
+}
+
+function creer(balise, classe, texte) {
+  const e = document.createElement(balise);
+  if (classe) e.className = classe;
+  if (texte !== undefined) e.textContent = texte;
+  return e;
+}
+
+let monNom = localStorage.getItem("yokai-liste-nom") || "";
+
+function quand(t) {
+  if (!t) return "";
+  const jours = Math.round((new Date().setHours(0,0,0,0) - new Date(t).setHours(0,0,0,0)) / 86400000);
+  return jours <= 0 ? " aujourd'hui" : jours === 1 ? " hier" : " il y a " + jours + " jours";
+}
+
+function fete(x, y) {
+  for (let i = 0; i < 10; i++) {
+    const p = creer("span", "fete", ["🎉","✨","⭐","👻"][i % 4]);
+    p.style.left = x + "px";
+    p.style.top = y + "px";
+    p.style.setProperty("--x", (Math.random() * 160 - 80) + "px");
+    p.style.setProperty("--y", (Math.random() * -130) + "px");
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+function encouragement(faits, total) {
+  const reste = total - faits;
+  if (!faits) return "La chasse commence ! " + total + " Yo-kai vous attendent.";
+  if (!reste) return "Incroyable, vous les avez tous ! 🏆";
+  const bravo = faits < 25 ? "Beau début" : faits < total / 2 ? "Vous êtes bien lancés" : "Plus de la moitié, bravo";
+  return bravo + " : " + faits + " trouvés à deux, encore " + reste + ".";
 }
 
 function dessiner() {
@@ -145,60 +202,85 @@ function dessiner() {
   const f = document.getElementById("filtre").value;
   const conteneur = document.getElementById("liste");
   conteneur.innerHTML = "";
-  let total = 0, faits = 0;
+  let total = 0, faits = 0, visibles = 0;
+  const scores = {};
+  if (monNom) scores[monNom] = 0;
 
-  [["Noms français", LISTE_FR], ["Noms japonais (pas sortis en France)", LISTE_JP]].forEach(([titre, items]) => {
-    const h = document.createElement("h2");
-    h.textContent = titre;
-    conteneur.appendChild(h);
-    const ul = document.createElement("ul");
+  [["🥐 Les noms français", "Ceux qu'on connaît par cœur (ou presque)", LISTE_FR],
+   ["🗾 Jamais sortis en France", "Leurs noms japonais", LISTE_JP]].forEach(([titre, sous, items]) => {
+    const ul = creer("ul");
     items.forEach((nom) => {
       total++;
       const info = etat[nom] || {};
-      if (info.fait) faits++;
+      if (info.fait) { faits++; const par = String(info.par); scores[par] = (scores[par] || 0) + 1; }
       if (q && !nom.toLowerCase().includes(q)) return;
       if (f === "fait" && !info.fait) return;
       if (f === "reste" && info.fait) return;
+      visibles++;
 
-      const li = document.createElement("li");
-      if (info.fait) li.className = "fait";
-      const id = "c" + total;
-      const cb = document.createElement("input");
+      const li = creer("li", info.fait ? "fait" : "");
+      const cb = creer("input");
       cb.type = "checkbox";
-      cb.id = id;
+      cb.id = "c" + total;
       cb.checked = !!info.fait;
       cb.addEventListener("change", () => {
-        attente[nom] = cb.checked ? { fait: true, par: champ.value.trim() || "Anonyme" } : null;
+        if (cb.checked) { const r = cb.getBoundingClientRect(); fete(r.left, r.top); }
+        attente[nom] = cb.checked ? { fait: true, par: monNom || "Anonyme", t: Date.now() } : null;
         etat = appliquer(etat);
         sauver();
         dessiner();
         synchroniser();
       });
-      const label = document.createElement("label");
-      label.htmlFor = id;
-      label.textContent = nom;
-      const who = document.createElement("span");
-      who.className = "who";
-      who.textContent = info.fait ? String(info.par) : "";
-      who.title = info.fait ? "coché par " + info.par : "";
-      who.style.background = couleur(String(info.par));
-      li.append(cb, label, who);
+      const label = creer("label", "", nom);
+      label.htmlFor = cb.id;
+      li.append(cb, label);
+      if (info.fait) {
+        const par = String(info.par);
+        label.appendChild(creer("small", "", (par === monNom ? "Trouvé par toi" : "Trouvé par " + par) + quand(info.t)));
+        const rond = creer("span", "rond", Array.from(par)[0] || "?");
+        rond.style.background = couleur(par);
+        li.appendChild(rond);
+      }
       ul.appendChild(li);
     });
-    conteneur.appendChild(ul);
+    if (ul.children.length) conteneur.append(creer("h2", "", titre), creer("p", "sous", sous), ul);
   });
-  document.getElementById("compte").textContent = faits + " / " + total + " trouvés";
+
+  if (!visibles) conteneur.appendChild(creer("p", "vide", q ? "Hmm, aucun Yo-kai à ce nom… Vérifie l'orthographe ? 🤔" : "Rien ici pour l'instant. La chasse continue ! 🔦"));
+
+  const equipe = document.getElementById("equipe");
+  equipe.innerHTML = "";
+  Object.entries(scores).sort((a, b) => b[1] - a[1]).forEach(([nom, n]) => {
+    const j = creer("span", "joueur");
+    const rond = creer("span", "rond", Array.from(nom)[0] || "?");
+    rond.style.background = couleur(nom);
+    j.append(rond, (nom === monNom ? "Toi" : nom) + " : " + n);
+    equipe.appendChild(j);
+  });
+  document.getElementById("mot").textContent = encouragement(faits, total);
   document.getElementById("barre").style.width = (100 * faits / total) + "%";
+  document.getElementById("salut").textContent = monNom || "toi";
 }
 
 const champ = document.getElementById("prenom");
-champ.value = localStorage.getItem("yokai-liste-nom") || "";
-champ.addEventListener("input", () => localStorage.setItem("yokai-liste-nom", champ.value.trim()));
+const accueil = document.getElementById("accueil");
+function demanderNom() { champ.value = monNom; accueil.hidden = false; champ.focus(); }
+document.getElementById("formNom").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const n = champ.value.trim();
+  if (!n) return;
+  monNom = n;
+  localStorage.setItem("yokai-liste-nom", n);
+  accueil.hidden = true;
+  dessiner();
+});
+document.getElementById("salut").addEventListener("click", demanderNom);
 
 document.getElementById("recherche").addEventListener("input", dessiner);
 document.getElementById("filtre").addEventListener("change", dessiner);
 
 dessiner();
+if (!monNom) demanderNom();
 synchroniser();
 setInterval(() => { if (!document.hidden) synchroniser(); }, 15000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) synchroniser(); });
