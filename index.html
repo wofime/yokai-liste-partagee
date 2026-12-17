@@ -4,37 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yo-kai : liste partagée</title>
+<meta name="theme-color" content="#1b1033">
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f5f7; color: #222; }
-  header { background: #2b6cb0; color: #fff; padding: 12px 16px; position: sticky; top: 0; }
-  header h1 { margin: 0; font-size: 18px; }
-  .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ddd; }
-  .bar input[type=search] { flex: 1; min-width: 160px; padding: 6px 8px; font-size: 15px; }
-  .bar select { padding: 6px; font-size: 15px; }
-  .count { font-size: 14px; color: #555; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: 1px solid #eee; background: #fff; }
-  li label { flex: 1; font-size: 16px; cursor: pointer; }
-  li .who { font-size: 12px; color: #888; }
-  li.fait label { text-decoration: line-through; color: #888; }
-  h2 { font-size: 14px; color: #2b6cb0; margin: 16px 16px 4px; text-transform: uppercase; }
-  .note { font-size: 12px; color: #888; padding: 8px 16px; }
+  :root { --fond:#120a24; --carte:#211540; --bord:#38265f; --texte:#f4efff; --doux:#a898cc; --accent:#ff4d8d; --or:#ffc93c; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #2b1855, var(--fond) 60%) fixed var(--fond); color: var(--texte); }
+  .haut { position: sticky; top: 0; z-index: 2; background: rgba(27,16,51,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); }
+  .dedans { max-width: 960px; margin: 0 auto; padding: 12px 14px; }
+  .titre { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  h1 { margin: 0; font-size: 21px; font-weight: 800; }
+  h1 span { color: var(--or); }
+  #compte { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .jauge { height: 8px; margin: 9px 0 11px; border-radius: 99px; background: var(--bord); overflow: hidden; }
+  #barre { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--or)); transition: width .3s; }
+  .outils { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type=search], input[type=text], select { font: inherit; font-size: 16px; color: var(--texte); background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 9px 12px; min-width: 0; }
+  input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #recherche { flex: 1 1 100%; }
+  #prenom, #filtre { flex: 1; width: 0; }
+  #statut { display: block; margin-top: 7px; font-size: 12px; color: var(--doux); min-height: 15px; }
+  #liste { max-width: 960px; margin: 0 auto; padding: 0 14px 40px; }
+  h2 { font-size: 13px; color: var(--or); margin: 22px 2px 10px; text-transform: uppercase; letter-spacing: .08em; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+  li { display: flex; align-items: center; gap: 11px; padding: 0 12px; background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; transition: border-color .15s, transform .1s; }
+  li:hover { border-color: var(--accent); }
+  li:active { transform: scale(.98); }
+  li input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--doux); border-radius: 8px; cursor: pointer; display: grid; place-content: center; }
+  li input:checked { background: var(--accent); border-color: var(--accent); }
+  li input:checked::after { content: "✓"; color: #fff; font-weight: 900; font-size: 16px; }
+  li label { flex: 1; min-width: 0; padding: 13px 0; cursor: pointer; overflow-wrap: anywhere; }
+  li.fait label { color: var(--doux); text-decoration: line-through; }
+  .who { flex: none; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 99px; color: #120a24; }
+  .who:empty { display: none; }
 </style>
 </head>
 <body>
-<header><h1>Yo-kai : liste partagée</h1></header>
-
-<div class="bar">
-  <input type="search" id="recherche" placeholder="Rechercher un nom…">
-  <select id="filtre">
-    <option value="tous">Tous</option>
-    <option value="fait">Déjà trouvés</option>
-    <option value="reste">Pas encore</option>
-  </select>
-  <input type="text" id="prenom" placeholder="Ton prénom" maxlength="20" size="12">
-  <span class="count" id="compte"></span>
-  <span class="count" id="statut"></span>
-</div>
+<div class="haut"><div class="dedans">
+  <div class="titre"><h1>👻 Chasse aux <span>Yo-kai</span></h1><span id="compte"></span></div>
+  <div class="jauge"><div id="barre"></div></div>
+  <div class="outils">
+    <input type="search" id="recherche" placeholder="🔍 Rechercher un nom…">
+    <input type="text" id="prenom" placeholder="Ton prénom" maxlength="20">
+    <select id="filtre">
+      <option value="tous">Tous</option>
+      <option value="fait">Déjà trouvés</option>
+      <option value="reste">Pas encore</option>
+    </select>
+  </div>
+  <span id="statut"></span>
+</div></div>
 
 <div id="liste"></div>
 
@@ -115,6 +133,13 @@ function synchroniser() {
 }
 
 // ---- Affichage ----
+// Une couleur stable par prénom.
+function couleur(nom) {
+  let h = 0;
+  for (const c of nom.toLowerCase()) h = (h * 31 + c.codePointAt(0)) % 360;
+  return "hsl(" + h + " 85% 70%)";
+}
+
 function dessiner() {
   const q = document.getElementById("recherche").value.trim().toLowerCase();
   const f = document.getElementById("filtre").value;
@@ -154,13 +179,16 @@ function dessiner() {
       label.textContent = nom;
       const who = document.createElement("span");
       who.className = "who";
-      who.textContent = info.fait ? "coché par " + info.par : "";
+      who.textContent = info.fait ? String(info.par) : "";
+      who.title = info.fait ? "coché par " + info.par : "";
+      who.style.background = couleur(String(info.par));
       li.append(cb, label, who);
       ul.appendChild(li);
     });
     conteneur.appendChild(ul);
   });
   document.getElementById("compte").textContent = faits + " / " + total + " trouvés";
+  document.getElementById("barre").style.width = (100 * faits / total) + "%";
 }
 
 const champ = document.getElementById("prenom");
