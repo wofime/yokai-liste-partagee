@@ -27,9 +27,9 @@
   #equipe { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; font-weight: 700; font-size: .9375rem; }
   .joueur { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
   #compte { flex: none; font-variant-numeric: tabular-nums; font-size: .9375rem; color: var(--gris); }
-  .commandes { display: flex; gap: 8px; margin-top: 8px; }
-  input[type=search], input[type=text], select { font: inherit; font-size: 1rem; color: var(--encre); background: #fff; border: 1px solid var(--case); border-radius: 3px; height: 44px; padding: 0 10px; min-width: 0; }
-  #recherche { flex: 1; }
+  .commandes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  input[type=search], input[type=text], input[type=password], select { font: inherit; font-size: 1rem; color: var(--encre); background: #fff; border: 1px solid var(--case); border-radius: 3px; height: 44px; padding: 0 10px; min-width: 0; }
+  #recherche { flex: 1 1 0; }
   #filtre { width: 7.6rem; }
   #lettre { width: 4.6rem; }
   :focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
@@ -58,6 +58,22 @@
   @keyframes frappe { from { opacity: 0; transform: scale(1.35) rotate(var(--r, 0deg)); } }
   .eclat { position: fixed; z-index: 4; pointer-events: none; width: 6px; height: 6px; border-radius: 50%; background: var(--vermillon); animation: eclat .45s var(--sortie) forwards; }
   @keyframes eclat { to { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .lien, .actions button, .proche button, .retirer, #finir { font: 700 .9375rem var(--texte); color: var(--encre); background: transparent; border: 1px solid var(--case); border-radius: 3px; min-height: 40px; padding: 0 12px; cursor: pointer; }
+  #categorie { flex: 1 1 100%; width: 100%; }
+  [hidden] { display: none !important; }
+  .rangement { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-weight: 700; overflow-wrap: anywhere; }
+  #finir { flex: none; white-space: nowrap; }
+  dialog ol button { white-space: nowrap; }
+  .sceau.range { border: 2px solid var(--encre); background: var(--encre); color: #fff; }
+  .retirer { min-height: 32px; margin-bottom: 8px; font-size: .8125rem; }
+  dialog { max-height: calc(100dvh - 32px); overflow-y: auto; }
+  dialog button.second { color: var(--encre); background: transparent; border: 1px solid var(--case); }
+  dialog ol { margin: 10px 0; padding-left: 0; list-style: none; }
+  dialog ol li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; }
+  dialog ol b { flex: 1 1 100%; overflow-wrap: anywhere; }
+  dialog ol button { width: auto; flex: 1; height: 40px; margin: 0; }
+  dialog .retour { margin: 12px 0 0; color: var(--encre); overflow-wrap: anywhere; }
   .proche { margin: 16px 0 0; color: var(--gris); }
   .vide { margin: 48px 0; text-align: center; color: var(--gris); text-wrap: balance; }
   dialog { width: min(360px, calc(100% - 32px)); padding: 26px 22px; background: var(--papier); color: var(--encre); border: 3px double var(--encre); border-radius: 3px; }
@@ -65,7 +81,7 @@
   dialog h2 { margin: 0 0 8px; }
   dialog p { margin: 0 0 16px; color: var(--gris); }
   dialog label { display: block; font-weight: 700; margin-bottom: 4px; }
-  dialog input[type=text] { width: 100%; }
+  dialog input[type=text], dialog input[type=password] { width: 100%; }
   dialog button { width: 100%; height: 46px; margin-top: 12px; font: 700 1rem var(--texte); color: #fff; background: var(--vermillon); border: 0; border-radius: 3px; cursor: pointer; }
   dialog button:active { transform: scale(.97); }
   @media (max-width: 359px) { .commandes { gap: 6px; } #filtre { width: 7rem; } #lettre { width: 4.1rem; } input[type=search], select { padding: 0 6px; } }
@@ -81,6 +97,11 @@
 <header class="page">
   <h1>Carnet de <button type="button" id="salut" title="Changer de prénom">toi</button></h1>
   <p id="mot"></p>
+  <div class="actions">
+    <button type="button" id="ouvrirAjout">Ajouter un Yo-kai</button>
+    <button type="button" id="ouvrirCat">Catégories</button>
+    <button type="button" id="ouvrirCle">Clé IA</button>
+  </div>
 </header>
 
 <div class="outils"><div class="page">
@@ -93,7 +114,9 @@
       <option value="reste">À trouver</option>
     </select>
     <select id="lettre" aria-label="Aller à une lettre"></select>
+    <select id="categorie" aria-label="Catégorie" hidden></select>
   </div>
+  <div class="rangement" id="rangement" hidden><span id="rangementTexte"></span><button type="button" id="finir">Terminer</button></div>
   <div class="jauge" aria-hidden="true"><div id="barre"></div></div>
   <span id="statut" role="status"></span>
 </div></div>
@@ -109,6 +132,42 @@
 </dialog>
 
 <main id="liste" class="page"></main>
+
+<dialog id="ajout" aria-labelledby="ajoutTitre">
+  <h2 id="ajoutTitre">Ajouter un Yo-kai</h2>
+  <p>On vérifie d'abord qu'il n'est pas déjà dans le carnet.</p>
+  <form id="formAjout">
+    <label for="nouveau">Son nom</label>
+    <input type="text" id="nouveau" maxlength="40" required autocomplete="off">
+    <button id="verifier">Vérifier et ajouter</button>
+  </form>
+  <div id="doublons" aria-live="polite"></div>
+  <button type="button" class="second fermer">Fermer</button>
+</dialog>
+
+<dialog id="cats" aria-labelledby="catsTitre">
+  <h2 id="catsTitre">Catégories</h2>
+  <form id="formCat">
+    <label for="nomCat">Nouvelle catégorie</label>
+    <input type="text" id="nomCat" maxlength="30" required autocomplete="off">
+    <button>Créer</button>
+  </form>
+  <ol id="listeCats"></ol>
+  <button type="button" class="second fermer">Fermer</button>
+</dialog>
+
+<dialog id="cleIA" aria-labelledby="cleTitre">
+  <h2 id="cleTitre">Clé IA (Groq)</h2>
+  <p>Elle reste sur cet appareil et n'est envoyée qu'à Groq. Elle n'est jamais partagée avec ton pote.</p>
+  <form id="formCle">
+    <label for="cleChamp">Ta clé</label>
+    <input type="password" id="cleChamp" autocomplete="off">
+    <button>Enregistrer</button>
+  </form>
+  <p class="retour" id="cleEtat" role="status"></p>
+  <button type="button" class="second" id="oublier">Retirer la clé de cet appareil</button>
+  <button type="button" class="second fermer">Fermer</button>
+</dialog>
 
 <script>
 // ---- Configuration ----
@@ -270,14 +329,26 @@ function fautes(q, nom) {
   return Math.min(...prec);
 }
 
-const INDEX = [...LISTE_FR, ...LISTE_JP].map((nom) => ({ nom, net: simplifier(nom), son: sonner(nom) }));
+// Les Yo-kai ajoutés, les catégories et leurs contenus voyagent dans le même partage, sous des clés "+…".
+const SEP = "\u001f";
+const cles = (prefixe) => Object.keys(etat).filter((k) => k.startsWith(prefixe) && etat[k]).map((k) => k.slice(prefixe.length));
+const ajoutes = () => cles("+y:").sort((a, b) => a.localeCompare(b, "fr"));
+const categories = () => cles("+c:").sort((a, b) => a.localeCompare(b, "fr"));
+const tousLesNoms = () => [...LISTE_FR, ...LISTE_JP, ...ajoutes()];
+
+const memo = new Map();
+function fiche(nom) {
+  if (!memo.has(nom)) memo.set(nom, { nom, net: simplifier(nom), son: sonner(nom) });
+  return memo.get(nom);
+}
 
 // Renvoie les noms à montrer. On s'arrête au premier niveau qui donne quelque chose.
 function chercher(saisie) {
   const mots = saisie.trim().split(/\s+/);
   const q = simplifier(saisie);
   if (!q) return null;
-  const garder = (test) => new Set(INDEX.filter(test).map((e) => e.nom));
+  const index = tousLesNoms().map(fiche);
+  const garder = (test) => new Set(index.filter(test).map((e) => e.nom));
   // 1. Écrit correctement (accents, espaces et tirets ignorés, mots dans n'importe quel ordre).
   let noms = garder((e) => e.net.includes(q) || mots.every((m) => e.net.includes(simplifier(m))));
   if (noms.size) return { noms, proche: false };
@@ -288,7 +359,7 @@ function chercher(saisie) {
   // 3. Avec des fautes : on garde seulement les plus proches.
   const maxi = q.length < 3 ? 0 : q.length < 5 ? 1 : q.length < 9 ? 2 : 3;
   let meilleur = maxi + 1;
-  const notes = INDEX.map((e) => {
+  const notes = index.map((e) => {
     const n = Math.min(fautes(q, e.net), son.length >= 4 ? fautes(son, e.son) + 0.5 : Infinity);
     if (n <= maxi + 0.5) meilleur = Math.min(meilleur, n);
     return [e.nom, n];
@@ -297,9 +368,84 @@ function chercher(saisie) {
   return { noms, proche: true };
 }
 
+// ---- IA (Groq) ----
+const cleGroq = () => localStorage.getItem("yokai-groq-cle") || "";
+const MODELES = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+
+// Demande à l'IA des noms de la liste ; on ne garde que ceux qui existent vraiment.
+async function demanderIA(consigne) {
+  let erreur = "";
+  for (const model of MODELES) {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + cleGroq(), "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model, temperature: 0, reasoning_effort: "low", response_format: { type: "json_object" },
+        messages: [
+          { role: "system", content: 'Tu connais les Yo-kai de Yo-kai Watch, leurs noms français et japonais. Réponds seulement en JSON : {"noms": ["…"]}, avec des noms copiés exactement depuis la liste, 8 au maximum, liste vide si aucun.' },
+          { role: "user", content: consigne + "\n\nListe :\n" + tousLesNoms().join(" | ") },
+        ],
+      }),
+    });
+    if (r.ok) {
+      const reponse = JSON.parse((await r.json()).choices[0].message.content);
+      const vrais = new Map(tousLesNoms().map((n) => [simplifier(n), n]));
+      return [...new Set((reponse.noms || []).map((n) => vrais.get(simplifier(String(n)))).filter(Boolean))];
+    }
+    erreur = r.status === 401 ? "clé refusée" : r.status === 429 ? "trop de demandes, attends une minute" : "erreur " + r.status;
+    if (r.status !== 404 && r.status !== 400) break;
+  }
+  throw new Error(erreur);
+}
+
+// Écrit une entrée du partage (null = retirer).
+function poser(k, valeur) {
+  attente[k] = valeur;
+  etat = appliquer(etat);
+  sauver();
+  dessiner();
+  synchroniser();
+}
+
+let rangement = "";
+let avisIA = null; // { q, noms, message }
+let aRetirer = "";
+
+function retirerYokai(nom) {
+  attente["+y:" + nom] = null;
+  attente[nom] = null;
+  categories().forEach((c) => { attente["+a:" + c + SEP + nom] = null; });
+  poser("+y:" + nom, null);
+}
+
+async function chercherAvecIA(q) {
+  avisIA = { q, noms: null, message: "L'IA cherche…" };
+  dessiner();
+  try {
+    const noms = await demanderIA("Quels Yo-kai de la liste correspondent à cette recherche (nom mal écrit, nom dans une autre langue ou description) : " + JSON.stringify(q));
+    avisIA = { q, noms: noms.length ? new Set(noms) : null, message: noms.length ? "Propositions de l'IA. Elle peut se tromper." : "L'IA n'a rien trouvé de plus." };
+  } catch (e) {
+    avisIA = { q, noms: null, message: "IA indisponible : " + e.message + "." };
+  }
+  dessiner();
+}
+
 function dessiner() {
   const q = document.getElementById("recherche").value.trim();
-  const resultat = chercher(q);
+  let resultat = chercher(q);
+  const reponseIA = avisIA && avisIA.q === q ? avisIA : null;
+  if (reponseIA && reponseIA.noms) resultat = { noms: reponseIA.noms, proche: false };
+  const choixCat = document.getElementById("categorie");
+  const cats = categories();
+  const cat = cats.includes(choixCat.value) && !rangement ? choixCat.value : "";
+  choixCat.innerHTML = "";
+  choixCat.add(new Option("Toutes les catégories", ""));
+  cats.forEach((c) => choixCat.add(new Option(c, c)));
+  choixCat.value = cat;
+  choixCat.hidden = !cats.length || !!rangement;
+  if (rangement && !cats.includes(rangement)) rangement = "";
+  document.getElementById("rangement").hidden = !rangement;
+  document.getElementById("rangementTexte").textContent = rangement ? "Touche les noms à ranger dans « " + rangement + " »" : "";
   const f = document.getElementById("filtre").value;
   const conteneur = document.getElementById("liste");
   const menu = document.getElementById("lettre");
@@ -312,7 +458,8 @@ function dessiner() {
   if (monNom) scores[monNom] = 0;
 
   [["Les noms français", "Ceux qu'on connaît par cœur (ou presque)", LISTE_FR, "En français"],
-   ["Jamais sortis en France", "Leurs noms japonais", LISTE_JP, "En japonais"]].forEach(([titre, sous, items, court]) => {
+   ["Jamais sortis en France", "Leurs noms japonais", LISTE_JP, "En japonais"],
+   ["Ajoutés par vous", "Ceux qui manquaient à la liste", ajoutes(), "Ajoutés"]].forEach(([titre, sous, items, court]) => {
     const blocs = [];
     const groupe = document.createElement("optgroup");
     groupe.label = court;
@@ -324,6 +471,7 @@ function dessiner() {
       if (resultat && !resultat.noms.has(nom)) return;
       if (f === "fait" && !info.fait) return;
       if (f === "reste" && info.fait) return;
+      if (cat && !etat["+a:" + cat + SEP + nom]) return;
       visibles++;
 
       if (initiale(nom) !== lettre) {
@@ -342,8 +490,9 @@ function dessiner() {
       const cb = creer("input");
       cb.type = "checkbox";
       cb.id = "c" + total;
-      cb.checked = !!info.fait;
+      cb.checked = rangement ? !!etat["+a:" + rangement + SEP + nom] : !!info.fait;
       cb.addEventListener("change", () => {
+        if (rangement) return poser("+a:" + rangement + SEP + nom, cb.checked ? { dans: true } : null);
         if (cb.checked) { const r = ligne.getBoundingClientRect(); fete(r.right - 24, r.top + r.height / 2); aFrapper = cb.id; }
         attente[nom] = cb.checked ? { fait: true, par: monNom || "Anonyme", t: Date.now() } : null;
         etat = appliquer(etat);
@@ -352,8 +501,12 @@ function dessiner() {
         synchroniser();
       });
       const texte = creer("span", "nom", nom);
+      const rangeDans = cats.filter((c) => etat["+a:" + c + SEP + nom]);
       let marque;
-      if (info.fait) {
+      if (rangement) {
+        marque = creer("span", "sceau" + (cb.checked ? " range" : ""), cb.checked ? "✓" : "");
+        marque.setAttribute("aria-hidden", "true");
+      } else if (info.fait) {
         const par = String(info.par);
         texte.appendChild(creer("small", "", (par === monNom ? "Trouvé par toi" : "Trouvé par " + par) + quand(info.t)));
         marque = sceau(par);
@@ -363,8 +516,15 @@ function dessiner() {
         marque = creer("span", "sceau");
         marque.setAttribute("aria-hidden", "true");
       }
+      if (rangeDans.length) texte.appendChild(creer("small", "", "Dans : " + rangeDans.join(", ")));
       ligne.append(cb, texte, marque);
       li.appendChild(ligne);
+      if (items !== LISTE_FR && items !== LISTE_JP && !rangement) {
+        const b = creer("button", "retirer", aRetirer === nom ? "Toucher encore pour retirer " + nom : "Retirer de la liste");
+        b.type = "button";
+        b.addEventListener("click", () => { if (aRetirer === nom) { aRetirer = ""; retirerYokai(nom); } else { aRetirer = nom; dessiner(); } });
+        li.appendChild(b);
+      }
       ul.appendChild(li);
     });
     if (blocs.length) {
@@ -374,6 +534,16 @@ function dessiner() {
   });
 
   if (visibles && resultat && resultat.proche) conteneur.prepend(creer("p", "proche", "Pas de nom écrit comme ça. Voici les plus proches."));
+  if (q.length >= 3 && cleGroq()) {
+    const p = creer("p", "proche", reponseIA ? reponseIA.message + " " : "");
+    if (!reponseIA || !reponseIA.noms) {
+      const b = creer("button", "", "Chercher avec l'IA");
+      b.type = "button";
+      b.addEventListener("click", () => chercherAvecIA(q));
+      p.appendChild(b);
+    }
+    conteneur.prepend(p);
+  }
   if (!visibles) conteneur.appendChild(creer("p", "vide", q ? (f === "tous" ? "Aucun Yo-kai à ce nom. Vérifie l'orthographe ?" : "Rien à ce nom avec ce filtre. Essaie « Tous ».") : "Rien ici pour l'instant. La chasse continue !"));
   if (focus && document.getElementById(focus)) document.getElementById(focus).focus({ preventScroll: true });
 
@@ -414,6 +584,124 @@ document.getElementById("lettre").addEventListener("change", (ev) => {
   if (cible) cible.scrollIntoView();
   ev.target.value = "";
 });
+
+// ---- Ajouter, ranger, clé ----
+const el = (id) => document.getElementById(id);
+document.querySelectorAll(".fermer").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+
+el("ouvrirAjout").addEventListener("click", () => {
+  el("nouveau").value = "";
+  el("doublons").innerHTML = "";
+  el("ajout").showModal();
+});
+
+// Noms du carnet qui ressemblent à celui qu'on veut ajouter.
+function semblables(nom) {
+  const net = simplifier(nom), son = sonner(nom);
+  const maxi = net.length < 5 ? 0 : net.length < 9 ? 1 : 2;
+  return tousLesNoms().map(fiche).filter((e) =>
+    e.net === net || (son.length >= 3 && e.son === son) ||
+    (net.length >= 4 && e.net.includes(net)) ||
+    (Math.abs(e.net.length - net.length) <= maxi && fautes(net, e.net) <= maxi)
+  ).map((e) => e.nom).slice(0, 8);
+}
+
+function ajouter(nom) {
+  poser("+y:" + nom, { ajoute: true, par: monNom || "Anonyme", t: Date.now() });
+  el("doublons").innerHTML = "";
+  el("doublons").appendChild(creer("p", "retour", "« " + nom + " » est ajouté au carnet."));
+  el("nouveau").value = "";
+}
+
+el("nouveau").addEventListener("input", () => { el("doublons").innerHTML = ""; });
+el("formAjout").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const nom = el("nouveau").value.trim().replace(/\s+/g, " ");
+  const zone = el("doublons");
+  zone.innerHTML = "";
+  if (!simplifier(nom) || nom.startsWith("+")) return zone.appendChild(creer("p", "retour", "Écris un nom avec des lettres."));
+  const identique = tousLesNoms().find((n) => n.toLowerCase() === nom.toLowerCase());
+  if (identique) return zone.appendChild(creer("p", "retour", "« " + identique + " » est déjà dans le carnet, écrit exactement pareil."));
+
+  let trouves = semblables(nom), note = "Sans clé IA, seule l'orthographe est comparée.";
+  if (cleGroq()) {
+    el("verifier").disabled = true;
+    zone.appendChild(creer("p", "retour", "Vérification…"));
+    try {
+      const ia = await demanderIA("Je veux ajouter le Yo-kai " + JSON.stringify(nom) + ". Quels noms de la liste désignent le même Yo-kai (autre orthographe, nom français ou japonais du même) ?");
+      trouves = [...new Set([...ia, ...trouves])];
+      note = "";
+    } catch (e) {
+      note = "IA indisponible (" + e.message + ") : seule l'orthographe est comparée.";
+    }
+    el("verifier").disabled = false;
+    zone.innerHTML = "";
+    if (el("nouveau").value.trim().replace(/\s+/g, " ") !== nom) return;
+  }
+  if (!trouves.length && !(cleGroq() && note)) return ajouter(nom);
+
+  zone.appendChild(creer("p", "retour", trouves.length ? "Attention, il y en a peut-être déjà un :" : "Aucun nom ressemblant trouvé."));
+  const liste = creer("ol");
+  trouves.forEach((n) => { const li = creer("li"); li.appendChild(creer("b", "", n)); liste.appendChild(li); });
+  zone.appendChild(liste);
+  if (note) zone.appendChild(creer("p", "", note));
+  const oui = creer("button", "", "C'est un autre, ajouter « " + nom + " »");
+  const non = creer("button", "second", "C'est le même, ne pas ajouter");
+  oui.type = non.type = "button";
+  oui.addEventListener("click", () => ajouter(nom));
+  non.addEventListener("click", () => el("ajout").close());
+  zone.append(oui, non);
+});
+
+let aSupprimer = "";
+function dessinerCats() {
+  const ol = el("listeCats");
+  ol.innerHTML = "";
+  categories().forEach((c) => {
+    const membres = tousLesNoms().filter((n) => etat["+a:" + c + SEP + n]);
+    const li = creer("li");
+    const ranger = creer("button", "second", "Ranger");
+    const suppr = creer("button", "second", aSupprimer === c ? "Confirmer" : "Supprimer");
+    ranger.type = suppr.type = "button";
+    ranger.addEventListener("click", () => {
+      rangement = c;
+      el("filtre").value = "tous";
+      el("cats").close();
+      dessiner();
+    });
+    suppr.addEventListener("click", () => {
+      if (aSupprimer !== c) { aSupprimer = c; return dessinerCats(); }
+      membres.forEach((n) => { attente["+a:" + c + SEP + n] = null; });
+      poser("+c:" + c, null);
+      dessinerCats();
+    });
+    li.append(creer("b", "", c + " (" + membres.length + ")"), ranger, suppr);
+    ol.appendChild(li);
+  });
+}
+el("ouvrirCat").addEventListener("click", () => { aSupprimer = ""; dessinerCats(); el("cats").showModal(); });
+el("formCat").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const nom = el("nomCat").value.trim().replaceAll(SEP, "");
+  if (!nom) return;
+  if (!categories().some((c) => c.toLowerCase() === nom.toLowerCase())) poser("+c:" + nom, { cat: true });
+  el("nomCat").value = "";
+  dessinerCats();
+});
+el("finir").addEventListener("click", () => { rangement = ""; dessiner(); });
+el("categorie").addEventListener("change", dessiner);
+
+const etatCle = () => { el("cleEtat").textContent = cleGroq() ? "Une clé est enregistrée sur cet appareil." : "Aucune clé sur cet appareil."; };
+el("ouvrirCle").addEventListener("click", () => { el("cleChamp").value = ""; etatCle(); el("cleIA").showModal(); });
+el("formCle").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  const v = el("cleChamp").value.trim();
+  if (v) localStorage.setItem("yokai-groq-cle", v);
+  el("cleChamp").value = "";
+  etatCle();
+  dessiner();
+});
+el("oublier").addEventListener("click", () => { localStorage.removeItem("yokai-groq-cle"); etatCle(); dessiner(); });
 
 const barreOutils = document.querySelector(".outils");
 new ResizeObserver(() => document.documentElement.style.setProperty("--haut", barreOutils.offsetHeight + "px")).observe(barreOutils);
