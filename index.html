@@ -4,79 +4,111 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yo-kai : liste partagée</title>
-<meta name="theme-color" content="#fff3e2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap">
+<meta name="theme-color" content="#f3f4ef">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-  :root { --fond:#fff3e2; --carte:#fffdf8; --bord:#f0dcc0; --texte:#4a3426; --doux:#9b7f68; --accent:#f4663f; --vert:#3fae7a; }
+  :root {
+    --papier:#f3f4ef; --encre:#16171a; --gris:#55584f; --reglure:#c9cbc2; --case:#7e8177; --vermillon:#b8321f;
+    --titre:"Shippori Mincho", "Yu Mincho", Georgia, serif;
+    --texte:"Zen Kaku Gothic New", "Yu Gothic UI", "Segoe UI", sans-serif;
+    --sortie:cubic-bezier(0.23, 1, 0.32, 1);
+  }
   * { box-sizing: border-box; }
-  body { font-family: Nunito, ui-rounded, "Segoe UI", sans-serif; font-weight: 500; margin: 0; background: var(--fond); color: var(--texte); }
-  .haut { position: sticky; top: 0; z-index: 2; background: var(--fond); border-bottom: 2px dashed var(--bord); }
-  .dedans { max-width: 960px; margin: 0 auto; padding: 12px 16px 10px; }
-  h1 { margin: 0; font-size: 23px; font-weight: 900; line-height: 1.2; }
-  #salut { font: inherit; font-weight: 900; color: var(--accent); background: none; border: 0; border-bottom: 3px dotted var(--accent); padding: 0; cursor: pointer; }
-  #mot { margin: 3px 0 0; color: var(--doux); font-size: 14px; }
-  .jauge { height: 12px; margin: 10px 0 8px; border-radius: 99px; background: #f6e3c8; overflow: hidden; }
-  #barre { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ffc24b, var(--accent)); transition: width .5s; }
-  #equipe { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .joueur { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; background: var(--carte); border: 2px solid var(--bord); border-radius: 99px; }
-  .rond { flex: none; display: grid; place-content: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 900; color: #3b2517; }
-  .outils { display: flex; gap: 8px; }
-  input, select, .gros { font: inherit; font-size: 16px; color: var(--texte); background: var(--carte); border: 2px solid var(--bord); border-radius: 99px; padding: 9px 14px; min-width: 0; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--texte); line-height: 1.4; -webkit-font-smoothing: antialiased; }
+  .page { width: 100%; max-width: 1040px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
+  header { padding-top: 18px; padding-bottom: 10px; }
+  h1 { margin: 0; font: 800 1.875rem/1.15 var(--titre); overflow-wrap: anywhere; }
+  #salut { font: inherit; color: var(--vermillon); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-align: start; }
+  #mot { margin: 6px 0 0; color: var(--gris); font-size: .9375rem; text-wrap: pretty; }
+  .outils { position: sticky; top: 0; z-index: 2; background: var(--papier); border-bottom: 3px double var(--encre); }
+  .outils .page { padding-block: 8px; }
+  .scores { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
+  #equipe { display: flex; flex-wrap: wrap; gap: 4px 16px; min-width: 0; font-weight: 700; font-size: .9375rem; }
+  .joueur { display: flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+  #compte { flex: none; font-variant-numeric: tabular-nums; font-size: .9375rem; color: var(--gris); }
+  .commandes { display: flex; gap: 8px; margin-top: 8px; }
+  input[type=search], input[type=text], select { font: inherit; font-size: 1rem; color: var(--encre); background: #fff; border: 1px solid var(--case); border-radius: 3px; height: 44px; padding: 0 10px; min-width: 0; }
   #recherche { flex: 1; }
-  #statut { display: block; margin-top: 6px; font-size: 12px; color: var(--doux); min-height: 16px; }
-  #liste { max-width: 960px; margin: 0 auto; padding: 0 16px 50px; }
-  h2 { font-size: 18px; font-weight: 900; margin: 24px 2px 2px; }
-  .sous { margin: 0 2px 12px; font-size: 13px; color: var(--doux); }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 9px; }
-  li { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--carte); border: 2px solid var(--bord); border-radius: 18px; box-shadow: 0 3px 0 var(--bord); }
-  li:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bord); }
-  li.fait { background: #eefaf0; border-color: #bfe5cc; box-shadow: 0 3px 0 #bfe5cc; }
-  li input { appearance: none; flex: none; width: 28px; height: 28px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer; display: grid; place-content: center; }
-  li input:checked { background: var(--vert); border-color: var(--vert); }
-  li input:checked::after { content: "✓"; color: #fff; font-weight: 900; }
-  li label { flex: 1; min-width: 0; padding: 14px 0; font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
-  li small { display: block; font-weight: 500; font-size: 12px; color: var(--doux); }
-  .vide { text-align: center; color: var(--doux); padding: 40px 10px; }
-  #accueil { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 20px; background: rgba(74,52,38,.55); }
-  #accueil[hidden] { display: none; }
-  #accueil form { width: 100%; max-width: 340px; background: var(--carte); border-radius: 26px; padding: 26px 22px; text-align: center; }
-  #accueil .emoji { font-size: 48px; }
-  #accueil input { width: 100%; text-align: center; margin: 6px 0 12px; }
-  .gros { width: 100%; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 900; cursor: pointer; }
-  .fete { position: fixed; z-index: 4; pointer-events: none; font-size: 22px; animation: fete .8s ease-out forwards; }
-  @keyframes fete { to { transform: translate(var(--x), var(--y)) rotate(180deg); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .fete { display: none; } #barre { transition: none; } }
+  #filtre { width: 7.6rem; }
+  #lettre { width: 4.6rem; }
+  :focus-visible { outline: 2px solid var(--encre); outline-offset: 2px; }
+  .jauge { height: 3px; margin-top: 8px; background: var(--reglure); }
+  #barre { height: 100%; background: var(--vermillon); transform-origin: left; transform: scaleX(0); transition: transform .25s var(--sortie); }
+  #statut { display: block; margin-top: 5px; font-size: .75rem; color: var(--gris); min-height: 1.4em; }
+  main { padding-bottom: 60px; }
+  h2 { margin: 32px 0 0; font: 800 1.375rem/1.25 var(--titre); }
+  .sous { margin: 2px 0 0; color: var(--gris); font-size: .875rem; }
+  .bloc { margin-top: 18px; }
+  h3 { margin: 0; padding-bottom: 2px; font: 700 1.5rem/1.2 var(--titre); color: var(--vermillon); border-bottom: 1px solid var(--encre); scroll-margin-top: calc(var(--haut, 130px) + 8px); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); column-gap: 32px; }
+  li { border-bottom: 1px solid var(--reglure); min-width: 0; }
+  .ligne { position: relative; display: flex; align-items: center; gap: 12px; min-height: 56px; height: 100%; padding: 7px 4px 7px 0; cursor: pointer; scroll-margin-top: calc(var(--haut, 130px) + 8px); -webkit-tap-highlight-color: transparent; }
+  .ligne:active { background: #e8eae2; }
+  .ligne:has(input:focus-visible) { outline: 2px solid var(--encre); outline-offset: -2px; }
+  .ligne input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; top: 50%; right: 24px; }
+  .nom { flex: 1; min-width: 0; font-weight: 500; font-size: 1.0625rem; overflow-wrap: anywhere; }
+  .nom small { display: block; font-weight: 400; font-size: .8125rem; color: var(--gris); }
+  .sceau { flex: none; display: grid; place-content: center; width: 40px; height: 40px; border: 1.5px dashed var(--case); border-radius: 3px; font: 800 1.25rem/1 var(--titre); }
+  .sceau.pose { border: 2.5px solid var(--c); color: var(--c); transform: rotate(var(--r, 0deg)); }
+  .sceau.plein { background: var(--c); color: #fff; box-shadow: inset 0 0 0 2px var(--c), inset 0 0 0 3.5px var(--papier); }
+  .sceau.petit { width: 22px; height: 22px; font-size: .75rem; border-width: 1.5px; box-shadow: none; }
+  @media (hover: hover) and (pointer: fine) { .ligne:hover { background: #eaece4; } .ligne:hover .sceau:not(.pose) { border-color: var(--encre); } }
+  .frappe { animation: frappe .18s var(--sortie); }
+  @keyframes frappe { from { opacity: 0; transform: scale(1.35) rotate(var(--r, 0deg)); } }
+  .eclat { position: fixed; z-index: 4; pointer-events: none; width: 6px; height: 6px; border-radius: 50%; background: var(--vermillon); animation: eclat .45s var(--sortie) forwards; }
+  @keyframes eclat { to { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
+  .proche { margin: 16px 0 0; color: var(--gris); }
+  .vide { margin: 48px 0; text-align: center; color: var(--gris); text-wrap: balance; }
+  dialog { width: min(360px, calc(100% - 32px)); padding: 26px 22px; background: var(--papier); color: var(--encre); border: 3px double var(--encre); border-radius: 3px; }
+  dialog::backdrop { background: rgba(22,23,26,.6); }
+  dialog h2 { margin: 0 0 8px; }
+  dialog p { margin: 0 0 16px; color: var(--gris); }
+  dialog label { display: block; font-weight: 700; margin-bottom: 4px; }
+  dialog input[type=text] { width: 100%; }
+  dialog button { width: 100%; height: 46px; margin-top: 12px; font: 700 1rem var(--texte); color: #fff; background: var(--vermillon); border: 0; border-radius: 3px; cursor: pointer; }
+  dialog button:active { transform: scale(.97); }
+  @media (max-width: 359px) { .commandes { gap: 6px; } #filtre { width: 7rem; } #lettre { width: 4.1rem; } input[type=search], select { padding: 0 6px; } }
+  @media (min-width: 720px) {
+    .bloc { display: grid; grid-template-columns: 56px 1fr; align-items: start; }
+    h3 { border-bottom: 0; line-height: 56px; padding: 0; }
+    ul { border-top: 1px solid var(--encre); }
+  }
+  @media (prefers-reduced-motion: reduce) { .eclat { display: none; } .frappe { animation: none; } #barre { transition: none; } }
 </style>
 </head>
 <body>
-<div class="haut"><div class="dedans">
-  <h1>Coucou <button type="button" id="salut" title="Changer de prénom">toi</button> 👋</h1>
+<header class="page">
+  <h1>Carnet de <button type="button" id="salut" title="Changer de prénom">toi</button></h1>
   <p id="mot"></p>
-  <div class="jauge"><div id="barre"></div></div>
-  <div id="equipe"></div>
-  <div class="outils">
-    <input type="search" id="recherche" placeholder="Tu cherches qui ?">
+</header>
+
+<div class="outils"><div class="page">
+  <div class="scores"><div id="equipe"></div><span id="compte"></span></div>
+  <div class="commandes">
+    <input type="search" id="recherche" placeholder="Chercher" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Rechercher un Yo-kai">
     <select id="filtre" aria-label="Filtrer">
       <option value="tous">Tous</option>
-      <option value="fait">Trouvés 🎉</option>
-      <option value="reste">À trouver 🔎</option>
+      <option value="fait">Trouvés</option>
+      <option value="reste">À trouver</option>
     </select>
+    <select id="lettre" aria-label="Aller à une lettre"></select>
   </div>
-  <span id="statut"></span>
+  <div class="jauge" aria-hidden="true"><div id="barre"></div></div>
+  <span id="statut" role="status"></span>
 </div></div>
 
-<div id="accueil" hidden>
+<dialog id="accueil" aria-labelledby="accueilTitre">
   <form id="formNom">
-    <div class="emoji">👻</div>
-    <h2>Salut, chasseur de Yo-kai !</h2>
-    <p class="sous">Comment tu t'appelles ? Comme ça, ton pote saura que c'est toi.</p>
-    <input type="text" id="prenom" placeholder="Ton prénom" maxlength="20" required aria-label="Ton prénom">
-    <button class="gros">C'est parti !</button>
+    <h2 id="accueilTitre">À qui est ce carnet ?</h2>
+    <p>Ton prénom sera sur tes tampons, pour que ton pote sache que c'est toi.</p>
+    <label for="prenom">Ton prénom</label>
+    <input type="text" id="prenom" maxlength="20" required autocomplete="given-name">
+    <button>Ouvrir le carnet</button>
   </form>
-</div>
+</dialog>
 
-<div id="liste"></div>
+<main id="liste" class="page"></main>
 
 <script>
 // ---- Configuration ----
@@ -146,22 +178,15 @@ function synchroniser() {
       etat = nouveau;
       sauver();
       if (JSON.stringify(etat) !== avant) dessiner();
-      setStatut("✨ Tout est à jour entre vous deux");
+      setStatut("Tout est à jour entre vous deux");
     } catch (e) {
-      setStatut("😕 Pas de connexion au partage, je réessaie bientôt (" + e.message + ")");
+      setStatut("Pas de connexion au partage, je réessaie bientôt (" + e.message + ")");
     }
   });
   return file;
 }
 
 // ---- Affichage ----
-// Une couleur stable par prénom.
-function couleur(nom) {
-  let h = 0;
-  for (const c of nom.toLowerCase()) h = (h * 31 + c.codePointAt(0)) % 360;
-  return "hsl(" + h + " 80% 76%)";
-}
-
 function creer(balise, classe, texte) {
   const e = document.createElement(balise);
   if (classe) e.className = classe;
@@ -170,6 +195,22 @@ function creer(balise, classe, texte) {
 }
 
 let monNom = localStorage.getItem("yokai-liste-nom") || "";
+let aFrapper = "";
+
+// Ton tampon est vermillon et plein ; les autres sont en contour, chacun son encre.
+function encre(nom) {
+  if (nom === monNom) return "#b8321f";
+  const autres = [...new Set(Object.values(etat).filter((v) => v && v.fait).map((v) => String(v.par)))]
+    .filter((n) => n !== monNom).sort();
+  return ["#22456b", "#3f5e2e", "#6b2f55"][Math.max(0, autres.indexOf(nom)) % 3];
+}
+
+function sceau(par, petit) {
+  const e = creer("span", "sceau pose" + (par === monNom ? " plein" : "") + (petit ? " petit" : ""), Array.from(par)[0] || "?");
+  e.style.setProperty("--c", encre(par));
+  e.setAttribute("aria-hidden", "true");
+  return e;
+}
 
 function quand(t) {
   if (!t) return "";
@@ -177,107 +218,205 @@ function quand(t) {
   return jours <= 0 ? " aujourd'hui" : jours === 1 ? " hier" : " il y a " + jours + " jours";
 }
 
+// Éclats d'encre au moment du coup de tampon.
 function fete(x, y) {
-  for (let i = 0; i < 10; i++) {
-    const p = creer("span", "fete", ["🎉","✨","⭐","👻"][i % 4]);
+  for (let i = 0; i < 8; i++) {
+    const p = creer("span", "eclat");
+    const angle = (i / 8) * 2 * Math.PI, d = 30 + Math.random() * 14;
     p.style.left = x + "px";
     p.style.top = y + "px";
-    p.style.setProperty("--x", (Math.random() * 160 - 80) + "px");
-    p.style.setProperty("--y", (Math.random() * -130) + "px");
+    p.style.setProperty("--x", Math.cos(angle) * d + "px");
+    p.style.setProperty("--y", Math.sin(angle) * d + "px");
     document.body.appendChild(p);
-    setTimeout(() => p.remove(), 900);
+    setTimeout(() => p.remove(), 500);
   }
 }
 
 function encouragement(faits, total) {
   const reste = total - faits;
   if (!faits) return "La chasse commence ! " + total + " Yo-kai vous attendent.";
-  if (!reste) return "Incroyable, vous les avez tous ! 🏆";
+  if (!reste) return "Incroyable, le carnet est complet !";
   const bravo = faits < 25 ? "Beau début" : faits < total / 2 ? "Vous êtes bien lancés" : "Plus de la moitié, bravo";
   return bravo + " : " + faits + " trouvés à deux, encore " + reste + ".";
 }
 
+const initiale = (nom) => nom.normalize("NFD").charAt(0).toUpperCase();
+
+// ---- Recherche tolérante ----
+// "Âmiral" → "amiral", "Chauv'coucou" → "chauvcoucou".
+const simplifier = (t) => t.toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae")
+  .normalize("NFD").replace(/[^a-z0-9]/g, "");
+
+// À peu près comme ça se prononce : "Jibanian" et "Djibanyan" se rejoignent.
+const sonner = (t) => simplifier(t)
+  .replace(/sch|sh|ch/g, "s").replace(/ph/g, "f").replace(/dj/g, "j").replace(/eau|au/g, "o")
+  .replace(/ou|w/g, "u").replace(/qu|q|c(?![eiy])/g, "k").replace(/c/g, "s").replace(/y/g, "i")
+  .replace(/z/g, "s").replace(/h/g, "").replace(/(.)\1+/g, "$1");
+
+// Plus petit nombre de fautes pour retrouver q quelque part dans le nom
+// (lettre en trop, manquante, fausse ou deux lettres inversées).
+function fautes(q, nom) {
+  let avant = null, prec = new Array(nom.length + 1).fill(0);
+  for (let i = 1; i <= q.length; i++) {
+    const ligne = [i];
+    for (let j = 1; j <= nom.length; j++) {
+      let d = Math.min(prec[j] + 1, ligne[j - 1] + 1, prec[j - 1] + (q[i - 1] === nom[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && q[i - 1] === nom[j - 2] && q[i - 2] === nom[j - 1]) d = Math.min(d, avant[j - 2] + 1);
+      ligne[j] = d;
+    }
+    avant = prec;
+    prec = ligne;
+  }
+  return Math.min(...prec);
+}
+
+const INDEX = [...LISTE_FR, ...LISTE_JP].map((nom) => ({ nom, net: simplifier(nom), son: sonner(nom) }));
+
+// Renvoie les noms à montrer. On s'arrête au premier niveau qui donne quelque chose.
+function chercher(saisie) {
+  const mots = saisie.trim().split(/\s+/);
+  const q = simplifier(saisie);
+  if (!q) return null;
+  const garder = (test) => new Set(INDEX.filter(test).map((e) => e.nom));
+  // 1. Écrit correctement (accents, espaces et tirets ignorés, mots dans n'importe quel ordre).
+  let noms = garder((e) => e.net.includes(q) || mots.every((m) => e.net.includes(simplifier(m))));
+  if (noms.size) return { noms, proche: false };
+  // 2. Se prononce pareil.
+  const son = sonner(saisie);
+  if (son.length >= 3) noms = garder((e) => e.son.includes(son));
+  if (noms.size) return { noms, proche: true };
+  // 3. Avec des fautes : on garde seulement les plus proches.
+  const maxi = q.length < 3 ? 0 : q.length < 5 ? 1 : q.length < 9 ? 2 : 3;
+  let meilleur = maxi + 1;
+  const notes = INDEX.map((e) => {
+    const n = Math.min(fautes(q, e.net), son.length >= 4 ? fautes(son, e.son) + 0.5 : Infinity);
+    if (n <= maxi + 0.5) meilleur = Math.min(meilleur, n);
+    return [e.nom, n];
+  });
+  noms = new Set(notes.filter(([, n]) => n <= maxi + 0.5 && n <= meilleur + 0.5).map(([nom]) => nom));
+  return { noms, proche: true };
+}
+
 function dessiner() {
-  const q = document.getElementById("recherche").value.trim().toLowerCase();
+  const q = document.getElementById("recherche").value.trim();
+  const resultat = chercher(q);
   const f = document.getElementById("filtre").value;
   const conteneur = document.getElementById("liste");
+  const menu = document.getElementById("lettre");
+  const focus = document.activeElement && conteneur.contains(document.activeElement) ? document.activeElement.id : "";
   conteneur.innerHTML = "";
-  let total = 0, faits = 0, visibles = 0;
+  menu.innerHTML = "";
+  menu.add(new Option("A–Z", ""));
+  let total = 0, faits = 0, visibles = 0, ancre = 0;
   const scores = {};
   if (monNom) scores[monNom] = 0;
 
-  [["🥐 Les noms français", "Ceux qu'on connaît par cœur (ou presque)", LISTE_FR],
-   ["🗾 Jamais sortis en France", "Leurs noms japonais", LISTE_JP]].forEach(([titre, sous, items]) => {
-    const ul = creer("ul");
+  [["Les noms français", "Ceux qu'on connaît par cœur (ou presque)", LISTE_FR, "En français"],
+   ["Jamais sortis en France", "Leurs noms japonais", LISTE_JP, "En japonais"]].forEach(([titre, sous, items, court]) => {
+    const blocs = [];
+    const groupe = document.createElement("optgroup");
+    groupe.label = court;
+    let lettre = "", ul = null;
     items.forEach((nom) => {
       total++;
       const info = etat[nom] || {};
       if (info.fait) { faits++; const par = String(info.par); scores[par] = (scores[par] || 0) + 1; }
-      if (q && !nom.toLowerCase().includes(q)) return;
+      if (resultat && !resultat.noms.has(nom)) return;
       if (f === "fait" && !info.fait) return;
       if (f === "reste" && info.fait) return;
       visibles++;
 
-      const li = creer("li", info.fait ? "fait" : "");
+      if (initiale(nom) !== lettre) {
+        lettre = initiale(nom);
+        const bloc = creer("div", "bloc");
+        const h = creer("h3", "", lettre);
+        h.id = "l" + (++ancre);
+        ul = creer("ul");
+        bloc.append(h, ul);
+        blocs.push(bloc);
+        groupe.appendChild(new Option(lettre, h.id));
+      }
+
+      const li = creer("li");
+      const ligne = creer("label", "ligne");
       const cb = creer("input");
       cb.type = "checkbox";
       cb.id = "c" + total;
       cb.checked = !!info.fait;
       cb.addEventListener("change", () => {
-        if (cb.checked) { const r = cb.getBoundingClientRect(); fete(r.left, r.top); }
+        if (cb.checked) { const r = ligne.getBoundingClientRect(); fete(r.right - 24, r.top + r.height / 2); aFrapper = cb.id; }
         attente[nom] = cb.checked ? { fait: true, par: monNom || "Anonyme", t: Date.now() } : null;
         etat = appliquer(etat);
         sauver();
         dessiner();
         synchroniser();
       });
-      const label = creer("label", "", nom);
-      label.htmlFor = cb.id;
-      li.append(cb, label);
+      const texte = creer("span", "nom", nom);
+      let marque;
       if (info.fait) {
         const par = String(info.par);
-        label.appendChild(creer("small", "", (par === monNom ? "Trouvé par toi" : "Trouvé par " + par) + quand(info.t)));
-        const rond = creer("span", "rond", Array.from(par)[0] || "?");
-        rond.style.background = couleur(par);
-        li.appendChild(rond);
+        texte.appendChild(creer("small", "", (par === monNom ? "Trouvé par toi" : "Trouvé par " + par) + quand(info.t)));
+        marque = sceau(par);
+        marque.style.setProperty("--r", ((total * 37) % 11 - 5) + "deg");
+        if (aFrapper === cb.id) { marque.classList.add("frappe"); aFrapper = ""; }
+      } else {
+        marque = creer("span", "sceau");
+        marque.setAttribute("aria-hidden", "true");
       }
+      ligne.append(cb, texte, marque);
+      li.appendChild(ligne);
       ul.appendChild(li);
     });
-    if (ul.children.length) conteneur.append(creer("h2", "", titre), creer("p", "sous", sous), ul);
+    if (blocs.length) {
+      conteneur.append(creer("h2", "", titre), creer("p", "sous", sous), ...blocs);
+      menu.appendChild(groupe);
+    }
   });
 
-  if (!visibles) conteneur.appendChild(creer("p", "vide", q ? "Hmm, aucun Yo-kai à ce nom… Vérifie l'orthographe ? 🤔" : "Rien ici pour l'instant. La chasse continue ! 🔦"));
+  if (visibles && resultat && resultat.proche) conteneur.prepend(creer("p", "proche", "Pas de nom écrit comme ça. Voici les plus proches."));
+  if (!visibles) conteneur.appendChild(creer("p", "vide", q ? (f === "tous" ? "Aucun Yo-kai à ce nom. Vérifie l'orthographe ?" : "Rien à ce nom avec ce filtre. Essaie « Tous ».") : "Rien ici pour l'instant. La chasse continue !"));
+  if (focus && document.getElementById(focus)) document.getElementById(focus).focus({ preventScroll: true });
 
   const equipe = document.getElementById("equipe");
   equipe.innerHTML = "";
   Object.entries(scores).sort((a, b) => b[1] - a[1]).forEach(([nom, n]) => {
     const j = creer("span", "joueur");
-    const rond = creer("span", "rond", Array.from(nom)[0] || "?");
-    rond.style.background = couleur(nom);
-    j.append(rond, (nom === monNom ? "Toi" : nom) + " : " + n);
+    j.append(sceau(nom, true), (nom === monNom ? "Toi" : nom) + " " + n);
     equipe.appendChild(j);
   });
+  document.getElementById("compte").textContent = faits + " / " + total;
   document.getElementById("mot").textContent = encouragement(faits, total);
-  document.getElementById("barre").style.width = (100 * faits / total) + "%";
+  document.getElementById("barre").style.transform = "scaleX(" + faits / total + ")";
   document.getElementById("salut").textContent = monNom || "toi";
 }
 
 const champ = document.getElementById("prenom");
 const accueil = document.getElementById("accueil");
-function demanderNom() { champ.value = monNom; accueil.hidden = false; champ.focus(); }
+function demanderNom() { champ.value = monNom; accueil.showModal(); champ.focus(); }
+accueil.addEventListener("cancel", (ev) => { if (!monNom) ev.preventDefault(); });
+// Certains navigateurs ferment quand même au second Échap : on rouvre tant qu'il n'y a pas de prénom.
+accueil.addEventListener("close", () => { if (!monNom) demanderNom(); });
 document.getElementById("formNom").addEventListener("submit", (ev) => {
   ev.preventDefault();
   const n = champ.value.trim();
   if (!n) return;
   monNom = n;
   localStorage.setItem("yokai-liste-nom", n);
-  accueil.hidden = true;
+  accueil.close();
   dessiner();
 });
 document.getElementById("salut").addEventListener("click", demanderNom);
 
 document.getElementById("recherche").addEventListener("input", dessiner);
 document.getElementById("filtre").addEventListener("change", dessiner);
+document.getElementById("lettre").addEventListener("change", (ev) => {
+  const cible = document.getElementById(ev.target.value);
+  if (cible) cible.scrollIntoView();
+  ev.target.value = "";
+});
+
+const barreOutils = document.querySelector(".outils");
+new ResizeObserver(() => document.documentElement.style.setProperty("--haut", barreOutils.offsetHeight + "px")).observe(barreOutils);
 
 dessiner();
 if (!monNom) demanderNom();
